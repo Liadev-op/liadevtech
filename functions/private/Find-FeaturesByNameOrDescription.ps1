@@ -62,7 +62,7 @@ function Find-FeaturesByNameOrDescription {
                 $text = ""
                 if ($item -is [Windows.Controls.Button]) {
                     # Boton (reparaciones, paneles, ISO/activacion)
-                    $text = [string]$item.Content
+                    $text = "$([string]$item.Content) $([string]$item.ToolTip)"
                 } elseif ($item -is [Windows.Controls.StackPanel]) {
                     # Checkbox de caracteristica (CheckBox dentro de un StackPanel horizontal)
                     $checkbox = $item.Children | Where-Object { $_ -is [Windows.Controls.CheckBox] } | Select-Object -First 1

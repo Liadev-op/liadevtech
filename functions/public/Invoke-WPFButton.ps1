@@ -22,6 +22,12 @@ function Invoke-WPFButton {
     if ($sync.configs.feature.$Button) {
         $buttonConfig = $sync.configs.feature.$Button
 
+        # Las reparaciones comparten una funcion que recibe el nombre de la entrada
+        if ($buttonConfig.function -eq "Invoke-WPFRepair") {
+            Invoke-WPFRepair -Name $Button
+            return
+        }
+
         # If button has a function defined, call it
         if ($buttonConfig.function) {
             $functionName = $buttonConfig.function
@@ -45,6 +51,9 @@ function Invoke-WPFButton {
     # Fallback to hard-coded switch for buttons not in feature.json
     Switch -Wildcard ($Button) {
         "WPFTab?BT" {Invoke-WPFTab $Button}
+        "WPFHomeRefresh" {Update-WinUtilHomePanel}
+        "WPFQueueFeatures" {Invoke-WPFFeatureInstall}
+        "WPFClearQueue" {Clear-WinUtilQueue}
         "WPFInstall" {Invoke-WPFInstall}
         "WPFUninstall" {Invoke-WPFUnInstall}
         "WPFInstallUpgrade" {Invoke-WPFInstallUpgrade}

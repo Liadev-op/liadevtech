@@ -53,7 +53,9 @@ if ($failed.Count -gt 0) {
 }
 '@
 
-            $output = & $windowsPowerShell.Source -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command $parseScript 2>&1
+            # Codificado: Windows PowerShell 5.1 pierde las comillas al pasar el script por -Command
+            $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($parseScript))
+            $output = & $windowsPowerShell.Source -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $encoded
             if ($LASTEXITCODE -ne 0) {
                 throw "Windows PowerShell parser failed:`n$($output | Out-String)"
             }
@@ -70,7 +72,6 @@ if ($failed.Count -gt 0) {
 Describe "PowerShell source sanity" {
     $scriptCases = @(
         "Compile.ps1",
-        "windev.ps1",
         "scripts\start.ps1",
         "scripts\main.ps1"
     ) | ForEach-Object {
@@ -91,7 +92,6 @@ Describe "PowerShell source sanity" {
     It "parses WinUtil source files with Windows PowerShell when available" {
         $sourcePaths = @(
             Join-Path $script:repoRoot "Compile.ps1"
-            Join-Path $script:repoRoot "windev.ps1"
             Join-Path $script:repoRoot "scripts\start.ps1"
             Join-Path $script:repoRoot "scripts\main.ps1"
             Get-ChildItem -Path (Join-Path $script:repoRoot "functions") -Filter *.ps1 -Recurse | Select-Object -ExpandProperty FullName
@@ -103,7 +103,7 @@ Describe "PowerShell source sanity" {
 
 Describe "Compiled WinUtil sanity" {
     BeforeAll {
-        $script:compiledPath = Join-Path $script:repoRoot "winutil.ps1"
+        $script:compiledPath = Join-Path $script:repoRoot "liadevtech.ps1"
 
         Push-Location $script:repoRoot
         try {
@@ -113,15 +113,15 @@ Describe "Compiled WinUtil sanity" {
         }
     }
 
-    It "generates winutil.ps1" {
+    It "generates liadevtech.ps1" {
         Test-Path -Path $script:compiledPath | Should -BeTrue
     }
 
-    It "parses compiled winutil.ps1 with the current PowerShell parser" {
+    It "parses compiled liadevtech.ps1 with the current PowerShell parser" {
         Test-WinUtilParser -Path $script:compiledPath
     }
 
-    It "parses compiled winutil.ps1 with Windows PowerShell when available" {
+    It "parses compiled liadevtech.ps1 with Windows PowerShell when available" {
         Invoke-WindowsPowerShellParser -Path $script:compiledPath
     }
 
@@ -172,7 +172,7 @@ Describe "Compiled WinUtil sanity" {
         $content = Get-Content -Path $script:compiledPath -Raw
         $orderedSnippets = @(
             '$sync.version =',
-            'function Add-SelectedAppsMenuItem',
+            'function Invoke-WPFRunspace',
             ('$sync.configs.applications = @' + "'"),
             ('$inputXML = @' + "'"),
             '$sync.SearchBarClearButton.Add_Click({'

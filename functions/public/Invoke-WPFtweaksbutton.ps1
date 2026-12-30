@@ -19,7 +19,6 @@ function Invoke-WPFtweaksbutton {
     "WPFTweaksRemoveEdge"       = "Eliminar Microsoft Edge"
     "WPFTweaksRemoveOneDrive"   = "Eliminar OneDrive"
     "WPFTweaksDisableBitLocker" = "Desactivar BitLocker (descifra las unidades)"
-    "WPFTweaksDisableIPv6"      = "Desactivar IPv6"
     "WPFTweaksReservedStorage"  = "Desactivar almacenamiento reservado"
   }
   $selectedDangerous = @($Tweaks | Where-Object { $dangerousTweaks.Contains($_) })

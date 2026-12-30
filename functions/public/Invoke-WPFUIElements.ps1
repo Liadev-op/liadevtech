@@ -135,18 +135,10 @@ function Invoke-WPFUIElements {
         foreach ($category in ($organizedData[$panelKey].Keys | Sort-Object)) {
             $count++
 
-            # Encabezado de categoria estilo Liadev Tech: barra de acento fina + texto y linea divisoria
+            # Encabezado de categoria estilo Liadev Tech: solo texto
             $headerPanel = New-Object Windows.Controls.DockPanel
             $headerPanel.Background = [Windows.Media.Brushes]::Transparent
             $headerPanel.LastChildFill = $true
-
-            $accentBar = New-Object Windows.Controls.Border
-            $accentBar.Width = 4
-            $accentBar.CornerRadius = New-Object Windows.CornerRadius(2)
-            $accentBar.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, "LabelboxForegroundColor")
-            $accentBar.Margin = New-Object Windows.Thickness(0, 1, 8, 1)
-            [Windows.Controls.DockPanel]::SetDock($accentBar, [Windows.Controls.Dock]::Left)
-            $null = $headerPanel.Children.Add($accentBar)
 
             $label = New-Object Windows.Controls.TextBlock
             $label.Text = $category -replace ".*__", ""
@@ -159,7 +151,7 @@ function Invoke-WPFUIElements {
             $null = $headerPanel.Children.Add($label)
 
             $categoryBanner = New-Object Windows.Controls.Border
-            $categoryBanner.BorderThickness = New-Object Windows.Thickness(0, 0, 0, 1)
+            $categoryBanner.BorderThickness = New-Object Windows.Thickness(0)
             $categoryBanner.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, "BorderColor")
             $categoryBanner.Padding = New-Object Windows.Thickness(0, 0, 0, 5)
             $categoryBanner.Margin = New-Object Windows.Thickness(2, 12, 12, 6)
@@ -320,6 +312,7 @@ function Invoke-WPFUIElements {
                         $button = New-Object Windows.Controls.Button
                         $button.Name = $entryInfo.Name
                         $button.Content = $entryInfo.Content
+                        if ($entryInfo.Description) { $button.ToolTip = $entryInfo.Description }
                         $button.HorizontalAlignment = "Left"
                         $button.SetResourceReference([Windows.Controls.Control]::MarginProperty, "ButtonMargin")
                         $button.SetResourceReference([Windows.Controls.Control]::FontSizeProperty, "ButtonFontSize")

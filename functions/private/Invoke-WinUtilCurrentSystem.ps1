@@ -29,17 +29,19 @@ Function Invoke-WinUtilCurrentSystem {
         $originalEncoding = [Console]::OutputEncoding
         [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
         $Sync.InstalledPrograms = @("winget", "msstore") | ForEach-Object {
-            winget list -s $psitem | Select-Object -skip 3 | ConvertFrom-String -PropertyNames "Name", "Id", "Version", "Available" -Delimiter '\s{2,}'
+            # Se comparan todas las palabras de la salida: los Id no llevan espacios y asi
+            # no depende del ancho de columnas ni de ConvertFrom-String (ausente en PowerShell 7)
+            winget list -s $psitem | ForEach-Object { $_ -split '\s+' }
         }
         [Console]::OutputEncoding = $originalEncoding
 
         $filter = Get-WinUtilVariables -Type Checkbox | Where-Object {$psitem -like "WPFInstall*"}
         $sync.GetEnumerator() | Where-Object {$psitem.Key -in $filter} | ForEach-Object {
-            $dependencies = @($sync.configs.applications.$($psitem.Key).winget -split ";") | ForEach-Object {
+            $dependencies = @(@($sync.configs.applications.$($psitem.Key).winget -split ";") | ForEach-Object {
                 $psitem -replace "^msstore:", ""
-            }
+            })
 
-            if ($dependencies[-1] -in $sync.InstalledPrograms.Id) {
+            if ($dependencies[-1] -in $sync.InstalledPrograms) {
                 Write-Output $psitem.name
             }
         }

@@ -43,7 +43,7 @@ function Invoke-WinUtilAssets {
           $logoSquare.Height = 92
           $logoSquare.RadiusX = 24
           $logoSquare.RadiusY = 24
-          $logoSquare.Fill = $brush.ConvertFromString("#1E5EDB")
+          $logoSquare.Fill = $brush.ConvertFromString("#C2582F")
           $logoSquare.SetValue([Windows.Controls.Canvas]::LeftProperty, [double]4)
           $logoSquare.SetValue([Windows.Controls.Canvas]::TopProperty, [double]4)
 
@@ -68,7 +68,7 @@ function Invoke-WinUtilAssets {
           $logoDot = New-Object Windows.Shapes.Ellipse
           $logoDot.Width = 17
           $logoDot.Height = 17
-          $logoDot.Fill = $brush.ConvertFromString("#7FB8FF")
+          $logoDot.Fill = $brush.ConvertFromString("#E8A282")
           $logoDot.SetValue([Windows.Controls.Canvas]::LeftProperty, [double]58)
           $logoDot.SetValue([Windows.Controls.Canvas]::TopProperty, [double]27)
 

@@ -57,7 +57,7 @@ function Invoke-WPFUnInstall {
                 Install-WinUtilProgramWinget -Action Uninstall -Programs $packagesWinget
             }
             if($packagesChoco.Count -gt 0) {
-                Install-WinUtilProgramChoco -Action Uninstall -Programs $packagesChoco
+                Install-WinUtilProgramChoco -Action Uninstall -Programs $packagesChoco | Out-Null
             }
             Hide-WPFInstallAppBusy
             Write-Host "==========================================="

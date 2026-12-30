@@ -99,7 +99,7 @@ Describe "WinUtil startup logging path" {
     It "uses one timestamped log file under the logs directory" {
         $startScript = Get-Content -Path (Join-Path $script:repoRoot "scripts\start.ps1") -Raw
 
-        $startScript | Should -Match '\$sync\.logPath = "\$logdir\\winutil_\$dateTime\.log"'
+        $startScript | Should -Match '\$sync\.logPath = "\$logdir\\liadevtech_\$dateTime\.log"'
         $startScript | Should -Match '\$sync\.transcriptPath = \$sync\.logPath'
         $startScript | Should -Match 'Start-Transcript -Path \$sync\.logPath'
         $startScript | Should -Not -Match '\$sync\.logPath = "\$winutildir\\winutil\.log"'

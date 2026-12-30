@@ -124,7 +124,7 @@ function Initialize-InstallAppEntry {
         # Add FOSS label after the name if FOSS
         if ($app.foss -eq $true) {
             $fossRun = [System.Windows.Documents.Run]::new(" $([char]0x25CF)")
-            $fossRun.Foreground = [Windows.Media.SolidColorBrush]::new([Windows.Media.Color]::FromRgb(110, 255, 114))
+            $fossRun.Foreground = [Windows.Media.SolidColorBrush]::new([Windows.Media.Color]::FromRgb(106, 153, 78))
             $fossRun.FontSize = 11.5
 
             [void]$appName.Inlines.Add($fossRun)

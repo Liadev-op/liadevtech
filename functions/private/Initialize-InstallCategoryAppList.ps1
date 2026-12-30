@@ -41,9 +41,9 @@ function Initialize-InstallCategoryAppList {
             $binding.RelativeSource = New-Object Windows.Data.RelativeSource([Windows.Data.RelativeSourceMode]::FindAncestor, [Windows.Controls.ItemsControl], 1)
             [void][Windows.Data.BindingOperations]::SetBinding($categoryContainer, [Windows.FrameworkElement]::WidthProperty, $binding)
 
-            # Encabezado de categoria estilo Liadev Tech: barra de acento fina, texto y chevron; colapsable
+            # Encabezado de categoria estilo Liadev Tech: solo texto y chevron; colapsable
             $toggleButton = New-Object Windows.Controls.Border
-            $toggleButton.BorderThickness = New-Object Windows.Thickness(0, 0, 0, 1)
+            $toggleButton.BorderThickness = New-Object Windows.Thickness(0)
             $toggleButton.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, "BorderColor")
             $toggleButton.Background = [Windows.Media.Brushes]::Transparent
             $toggleButton.Margin = New-Object Windows.Thickness(4, 12, 12, 6)
@@ -67,15 +67,6 @@ function Initialize-InstallCategoryAppList {
             $chevron.Background = [Windows.Media.Brushes]::Transparent
             [Windows.Controls.DockPanel]::SetDock($chevron, [Windows.Controls.Dock]::Right)
             $null = $headerDock.Children.Add($chevron)
-
-            # Barra de acento fina a la izquierda
-            $accentBar = New-Object Windows.Controls.Border
-            $accentBar.Width = 4
-            $accentBar.CornerRadius = New-Object Windows.CornerRadius(2)
-            $accentBar.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, "LabelboxForegroundColor")
-            $accentBar.Margin = New-Object Windows.Thickness(0, 1, 8, 1)
-            [Windows.Controls.DockPanel]::SetDock($accentBar, [Windows.Controls.Dock]::Left)
-            $null = $headerDock.Children.Add($accentBar)
 
             $headerText = New-Object Windows.Controls.TextBlock
             $headerText.Text = $Category

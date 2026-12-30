@@ -1,7 +1,7 @@
 {
   "WPFTweaksActivity": {
     "Content": "Historial de actividad - Desactivar",
-    "Description": "Borra el historial de documentos recientes, portapapeles y comandos Ejecutar, y evita que Windows lo siga registrando.",
+    "Description": "Evita que Windows registre y suba el historial de actividad.",
     "category": "Tweaks esenciales",
     "panel": "1",
     "registry": [
@@ -56,42 +56,6 @@
       "powercfg.exe /hibernate on"
     ]
   },
-  "WPFTweaksWidget": {
-    "Content": "Widgets - Quitar",
-    "Description": "Quita los widgets (clima/noticias) de la barra de tareas.",
-    "category": "Tweaks esenciales",
-    "panel": "1",
-    "InvokeScript": [
-      "\n      # Sometimes if you dont stop the Widgets process the removal may fail\n\n      Get-Process *Widget* | Stop-Process\n      Get-AppxPackage Microsoft.WidgetsPlatformRuntime -AllUsers | Remove-AppxPackage -AllUsers\n      Get-AppxPackage MicrosoftWindows.Client.WebExperience -AllUsers | Remove-AppxPackage -AllUsers\n\n      Invoke-WinUtilExplorerUpdate -action \"restart\"\n      Write-Host \"Removed widgets\"\n      "
-    ]
-  },
-  "WPFTweaksRevertStartMenu": {
-    "Content": "Menu Inicio clasico (pre-25H2) - Activar",
-    "Description": "Vuelve al diseno anterior del Menu Inicio, previo al despliegue gradual del nuevo en 25H2. En versiones mas nuevas de Windows este tweak NO funciona.",
-    "category": "Tweaks esenciales",
-    "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\ControlSet001\\Control\\FeatureManagement\\Overrides\\8\\3036241548",
-        "Name": "EnabledState",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      }
-    ]
-  },
-  "WPFTweaksDisableStoreSearch": {
-    "Content": "Resultados recomendados de Microsoft Store - Desactivar",
-    "Description": "No muestra apps recomendadas de Microsoft Store al buscar aplicaciones en el Menu Inicio.",
-    "category": "Tweaks esenciales",
-    "panel": "1",
-    "InvokeScript": [
-      "icacls \"$Env:LocalAppData\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\store.db\" /deny Everyone:F"
-    ],
-    "UndoScript": [
-      "icacls \"$Env:LocalAppData\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\store.db\" /grant Everyone:F"
-    ]
-  },
   "WPFTweaksLocation": {
     "Content": "Rastreo de ubicacion - Desactivar",
     "Description": "Desactiva el rastreo de ubicacion del sistema.",
@@ -100,7 +64,7 @@
     "service": [
       {
         "Name": "lfsvc",
-        "StartupType": "Disable",
+        "StartupType": "Disabled",
         "OriginalType": "Manual"
       }
     ],
@@ -130,7 +94,7 @@
   },
   "WPFTweaksServices": {
     "Content": "Servicios - Poner en manual",
-    "Description": "Pone varios servicios en inicio manual y ajusta SvcHostSplitThresholdInKB segun la memoria del equipo, reduciendo la cantidad de procesos svchost en ejecucion.",
+    "Description": "Pone varios servicios en inicio manual para que solo arranquen cuando hacen falta.",
     "category": "Tweaks esenciales",
     "panel": "1",
     "service": [
@@ -153,15 +117,7 @@
         "Name": "StorSvc",
         "StartupType": "Manual",
         "OriginalType": "Automatic"
-      },
-      {
-        "Name": "SharedAccess",
-        "StartupType": "Disabled",
-        "OriginalType": "Automatic"
       }
-    ],
-    "InvokeScript": [
-      "\n      $Memory = (Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB\n      Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB -Value $Memory\n      "
     ]
   },
   "WPFTweaksBraveDebloat": {
@@ -256,28 +212,6 @@
       }
     ]
   },
-  "WPFTweaksDisableWarningForUnsignedRdp": {
-    "Content": "Avisos de RDP sin firmar - Desactivar",
-    "Description": "Desactiva las advertencias al abrir archivos RDP sin firmar, introducidas en las ultimas actualizaciones de Windows 10 y 11.",
-    "category": "z__Tweaks avanzados - PRECAUCION",
-    "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\\Client",
-        "Name": "RedirectionWarningDialogVersion",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKCU:\\SOFTWARE\\Microsoft\\Terminal Server Client",
-        "Name": "RdpLaunchConsentAccepted",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      }
-    ]
-  },
   "WPFTweaksEdgeDebloat": {
     "Content": "Microsoft Edge - Debloat",
     "Description": "Desactiva telemetria, popups y otras molestias de Microsoft Edge.",
@@ -342,13 +276,6 @@
       },
       {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
-        "Name": "EdgeCollectionsEnabled",
-        "Value": "0",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
         "Name": "EdgeShoppingAssistantEnabled",
         "Value": "0",
         "Type": "DWord",
@@ -370,13 +297,6 @@
       },
       {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
-        "Name": "WebWidgetAllowed",
-        "Value": "0",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
         "Name": "DiagnosticData",
         "Value": "0",
         "Type": "DWord",
@@ -385,13 +305,6 @@
       {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
         "Name": "EdgeAssetDeliveryServiceEnabled",
-        "Value": "0",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
-        "Name": "WalletDonationEnabled",
         "Value": "0",
         "Type": "DWord",
         "OriginalValue": "<RemoveEntry>"
@@ -407,7 +320,7 @@
   },
   "WPFTweaksConsumerFeatures": {
     "Content": "Apps promocionadas (ConsumerFeatures) - Desactivar",
-    "Description": "Evita la instalacion de apps promocionadas y reduce las sugerencias de contenido de Microsoft Store.",
+    "Description": "Evita la instalacion de apps promocionadas. Solo tiene efecto en Windows Enterprise y Education.",
     "category": "Tweaks esenciales",
     "panel": "1",
     "registry": [
@@ -422,7 +335,7 @@
   },
   "WPFTweaksTelemetry": {
     "Content": "Telemetria - Desactivar",
-    "Description": "Desactiva la telemetria de Microsoft (envio de datos de uso y diagnostico).",
+    "Description": "Reduce el envio de datos de uso y diagnostico. En Home y Pro el minimo real es \"datos obligatorios\".",
     "category": "Tweaks esenciales",
     "panel": "1",
     "registry": [
@@ -512,10 +425,10 @@
       }
     ],
     "InvokeScript": [
-      "\n      # Disable Defender Auto Sample Submission\n      Set-MpPreference -SubmitSamplesConsent 2\n\n      # Disable (Connected User Experiences and Telemetry) Service\n      Set-Service -Name diagtrack -StartupType Disabled\n\n      # Disable (Windows Error Reporting Manager) Service\n      Set-Service -Name wermgr -StartupType Disabled\n\n      # Disable PowerShell 7 telemetry\n      [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n      Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n      "
+      "\n      Set-Service -Name diagtrack -StartupType Disabled\n      Set-Service -Name WerSvc -StartupType Disabled\n      [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n      Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds -ErrorAction SilentlyContinue\n      "
     ],
     "UndoScript": [
-      "\n      # Enable Defender Auto Sample Submission\n      Set-MpPreference -SubmitSamplesConsent 1\n\n      # Enable (Connected User Experiences and Telemetry) Service\n      Set-Service -Name diagtrack -StartupType Automatic\n\n      # Enable (Windows Error Reporting Manager) Service\n      Set-Service -Name wermgr -StartupType Automatic\n\n      # Enable PowerShell 7 telemetry\n      [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n      "
+      "\n      Set-Service -Name diagtrack -StartupType Automatic\n      Set-Service -Name WerSvc -StartupType Manual\n      [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n      "
     ]
   },
   "WPFTweaksDeliveryOptimization": {
@@ -548,7 +461,7 @@
   "WPFTweaksDisableBitLocker": {
     "Content": "BitLocker - Desactivar",
     "Description": "Desactiva el cifrado BitLocker y descifra las unidades. PRECAUCION: el proceso puede tardar.",
-    "category": "Tweaks esenciales",
+    "category": "z__Tweaks avanzados - PRECAUCION",
     "panel": "1",
     "InvokeScript": [
       "Disable-BitLocker -MountPoint $Env:SystemDrive"
@@ -578,10 +491,10 @@
     "category": "z__Tweaks avanzados - PRECAUCION",
     "panel": "1",
     "InvokeScript": [
-      "\n      # Deny permission to remove OneDrive folder\n      icacls $Env:OneDrive /deny \"Administrators:(D,DC)\"\n\n      Write-Host \"Uninstalling OneDrive...\"\n      Start-Process '$Env:SystemRoot\\System32\\OneDriveSetup.exe' -ArgumentList '/uninstall' -Wait\n\n      # Some of OneDrive files use explorer, and OneDrive uses FileCoAuth\n      Write-Host \"Removing leftover OneDrive Files...\"\n\n      Stop-Process -Name FileCoAuth,Explorer\n\n      Remove-Item \"$Env:LocalAppData\\Microsoft\\OneDrive\" -Recurse -Force\n      Remove-Item \"$Env:ProgramData\\Microsoft OneDrive\" -Recurse -Force\n\n      # Grant back permission to access OneDrive folder\n      icacls $Env:OneDrive /grant \"Administrators:(D,DC)\"\n\n      if (-not (Get-ChildItem -Path $Env:OneDrive)) {\n          Remove-Item -Path $Env:OneDrive -Recurse\n          [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User')\n      }\n\n      # Disable OneSyncSvc\n      Set-Service -Name OneSyncSvc -StartupType Disabled\n      "
+      "\n      $folder = $Env:OneDrive\n      $uninstall = $null\n      foreach ($key in 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe',\n                       'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe',\n                       'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OneDriveSetup.exe') {\n          if (-not $uninstall) { $uninstall = (Get-ItemProperty -Path $key -ErrorAction SilentlyContinue).UninstallString }\n      }\n      if (-not $uninstall) {\n          $setup = \"$Env:SystemRoot\\System32\\OneDriveSetup.exe\"\n          if (-not (Test-Path $setup)) { $setup = \"$Env:SystemRoot\\SysWOW64\\OneDriveSetup.exe\" }\n          if (-not (Test-Path $setup)) { Write-Warning \"No se encontro el desinstalador de OneDrive. No se borro nada.\"; return }\n          $uninstall = \"`\"$setup`\" /uninstall\"\n      }\n\n      # Impedir que el desinstalador borre los archivos del usuario\n      $protect = $folder -and (Test-Path $folder)\n      if ($protect) { icacls $folder /deny \"*S-1-5-32-544:(D,DC)\" | Out-Null }\n      try {\n          Write-Host \"Desinstalando OneDrive...\"\n          $process = Start-Process cmd.exe -ArgumentList \"/c `\"$uninstall`\"\" -Wait -PassThru -WindowStyle Hidden\n      } finally {\n          if ($protect) { icacls $folder /remove:d \"*S-1-5-32-544\" | Out-Null }\n      }\n      if ($process.ExitCode -ne 0) { Write-Warning \"El desinstalador devolvio $($process.ExitCode). No se borro nada.\"; return }\n\n      Stop-Process -Name FileCoAuth, Explorer -ErrorAction SilentlyContinue\n      Remove-Item \"$Env:LocalAppData\\Microsoft\\OneDrive\" -Recurse -Force -ErrorAction SilentlyContinue\n      Remove-Item \"$Env:ProgramData\\Microsoft OneDrive\" -Recurse -Force -ErrorAction SilentlyContinue\n\n      if ($protect -and -not (Get-ChildItem -Path $folder -Force)) {\n          Remove-Item -Path $folder -Force\n          [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User')\n      }\n      "
     ],
     "UndoScript": [
-      "\n      Write-Host \"Installing OneDrive\"\n      winget install Microsoft.Onedrive --source winget\n\n      # Enabled OneSyncSvc\n      Set-Service -Name OneSyncSvc -StartupType Automatic\n      "
+      "\n      Write-Host \"Instalando OneDrive\"\n      winget install Microsoft.OneDrive --source winget\n      "
     ]
   },
   "WPFTweaksRemoveHomeAndGallery": {
@@ -644,7 +557,7 @@
         "Path": "HKCU:\\Control Panel\\Keyboard",
         "Name": "KeyboardDelay",
         "Value": "0",
-        "Type": "DWord",
+        "Type": "String",
         "OriginalValue": "1"
       },
       {
@@ -673,7 +586,7 @@
         "Name": "VisualFXSetting",
         "Value": "3",
         "Type": "DWord",
-        "OriginalValue": "1"
+        "OriginalValue": "<RemoveEntry>"
       },
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\DWM",
@@ -705,10 +618,10 @@
       }
     ],
     "InvokeScript": [
-      "Set-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\" -Type Binary -Value ([byte[]](144,18,3,128,16,0,0,0))"
+      "\n      $desktop = \"HKCU:\\Control Panel\\Desktop\"\n      $backup = \"HKCU:\\Software\\LiadevTech\\Backup\"\n      if (-not (Test-Path $backup)) { New-Item -Path $backup -Force | Out-Null }\n      $current = (Get-ItemProperty -Path $desktop).UserPreferencesMask\n      if ($current -and -not (Get-ItemProperty -Path $backup).UserPreferencesMask) {\n          Set-ItemProperty -Path $backup -Name UserPreferencesMask -Type Binary -Value $current\n      }\n      Set-ItemProperty -Path $desktop -Name UserPreferencesMask -Type Binary -Value ([byte[]](144,18,3,128,16,0,0,0))\n      "
     ],
     "UndoScript": [
-      "Remove-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\""
+      "\n      $saved = (Get-ItemProperty -Path \"HKCU:\\Software\\LiadevTech\\Backup\" -ErrorAction SilentlyContinue).UserPreferencesMask\n      if ($saved) { Set-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name UserPreferencesMask -Type Binary -Value ([byte[]]$saved) }\n      "
     ]
   },
   "WPFTweaksReservedStorage": {
@@ -735,7 +648,7 @@
         "Name": "SystemRestorePointCreationFrequency",
         "Value": "0",
         "Type": "DWord",
-        "OriginalValue": "1440"
+        "OriginalValue": "<RemoveEntry>"
       }
     ],
     "InvokeScript": [
@@ -772,31 +685,6 @@
       }
     ]
   },
-  "WPFTweaksWindowsAI": {
-    "Content": "IA de Windows (Copilot/Recall) - Desactivar y quitar",
-    "Description": "Quita y desactiva todas las funciones y paquetes de IA de Windows (Copilot, Recall, etc.).",
-    "category": "z__Tweaks avanzados - PRECAUCION",
-    "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
-        "Name": "SettingsPageVisibility",
-        "Value": "hide:aicomponents",
-        "Type": "String",
-        "OriginalValue": "<RemoveEntry>"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad",
-        "Name": "DisableAIFeatures",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      }
-    ],
-    "InvokeScript": [
-      "\n      $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n      $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n      New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force\n\n      Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n      winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n      Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n      if ($Appx) {\n          Remove-AppxPackage $Appx\n      }\n\n      Set-Service -Name WSAIFabricSvc -StartupType Disabled\n      Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart\n\n      Write-Host \"Windows AI Disabled\"\n      "
-    ]
-  },
   "WPFTweaksWPBT": {
     "Content": "Windows Platform Binary Table (WPBT) - Desactivar",
     "Description": "WPBT permite al fabricante del equipo ejecutar programas en el arranque (anti-robo, drivers, software forzado) sin tu consentimiento. Este tweak lo desactiva.",
@@ -812,47 +700,16 @@
       }
     ]
   },
-  "WPFTweaksPreventDeviceMetadataFromNetwork": {
-    "Content": "Bloquear apps companion de dispositivos",
-    "Description": "Evita que se instale software adicional al conectar dispositivos (por ejemplo publicidad al enchufar un monitor).",
-    "category": "Tweaks esenciales",
-    "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
-        "Name": "PreventDeviceMetadataFromNetwork",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "<RemoveEntry>"
-      }
-    ]
-  },
   "WPFTweaksRazerBlock": {
     "Content": "Auto-instalacion de software Razer - Desactivar",
     "Description": "Bloquea TODAS las instalaciones automaticas de software Razer. El hardware funciona perfectamente sin ese software.",
     "category": "z__Tweaks avanzados - PRECAUCION",
     "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
-        "Name": "SearchOrderConfig",
-        "Value": "0",
-        "Type": "DWord",
-        "OriginalValue": "1"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Device Installer",
-        "Name": "DisableCoInstallers",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "0"
-      }
-    ],
     "InvokeScript": [
-      "\n      $RazerPath = \"$Env:SystemRoot\\Installer\\Razer\"\n\n      if (Test-Path $RazerPath) {\n        Remove-Item $RazerPath\\* -Recurse -Force\n      } else {\n        New-Item -Path $RazerPath -ItemType Directory\n      }\n\n      icacls $RazerPath /deny \"Everyone:(W)\"\n      "
+      "\n      $RazerPath = \"$Env:SystemRoot\\Installer\\Razer\"\n\n      if (Test-Path $RazerPath) {\n        Remove-Item $RazerPath\\* -Recurse -Force\n      } else {\n        New-Item -Path $RazerPath -ItemType Directory\n      }\n\n      icacls $RazerPath /deny \"*S-1-1-0:(W)\"\n      "
     ],
     "UndoScript": [
-      "\n      icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d Everyone\n      "
+      "\n      icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d *S-1-1-0\n      "
     ]
   },
   "WPFTweaksDisableNotifications": {
@@ -877,18 +734,6 @@
       }
     ]
   },
-  "WPFTweaksBlockAdobeNet": {
-    "Content": "Lista de bloqueo de URLs de Adobe - Activar",
-    "Description": "Bloquea selectivamente conexiones a los servidores de activacion y telemetria de Adobe para reducir interrupciones. Credito: Ruddernation-Designs.",
-    "category": "z__Tweaks avanzados - PRECAUCION",
-    "panel": "1",
-    "InvokeScript": [
-      "\n      $hostsUrl = Invoke-RestMethod -Uri https://github.com/Ruddernation-Designs/Adobe-URL-Block-List/raw/refs/heads/master/hosts\n      Add-Content -Path \"$Env:SystemRoot\\System32\\drivers\\etc\\hosts\" -Value $hostsUrl\n\n      ipconfig /flushdns\n      Write-Host 'Added Adobe url block list from host file'\n      "
-    ],
-    "UndoScript": [
-      "\n      Set-Content \"$Env:SystemRoot\\System32\\drivers\\etc\\hosts\" (\n          (Get-Content \"$Env:SystemRoot\\System32\\drivers\\etc\\hosts\") -join \"`n\" -replace '(?s)#New Ver.*', ''\n      )\n\n      ipconfig /flushdns\n      Write-Host 'Removed Adobe url block list from host file'\n      "
-    ]
-  },
   "WPFTweaksRightClickMenu": {
     "Content": "Menu contextual clasico - Activar",
     "Description": "Restaura el menu contextual clasico del Explorador de archivos, reemplazando el menu simplificado de Windows 11.",
@@ -907,7 +752,7 @@
     "category": "Tweaks esenciales",
     "panel": "1",
     "InvokeScript": [
-      "\n      cleanmgr.exe /d C: /VERYLOWDISK\n      Dism.exe /online /Cleanup-Image /StartComponentCleanup /ResetBase\n      "
+      "\n      cleanmgr.exe /d C: /VERYLOWDISK\n      Dism.exe /online /Cleanup-Image /StartComponentCleanup\n      "
     ]
   },
   "WPFTweaksDeleteTempFiles": {
@@ -932,48 +777,6 @@
         "Type": "DWord",
         "OriginalValue": "0"
       }
-    ]
-  },
-  "WPFTweaksTeredo": {
-    "Content": "Teredo - Desactivar",
-    "Description": "Teredo es un tunel IPv6 que puede agregar latencia. Desactivarlo puede causar problemas en algunos juegos que lo usan.",
-    "category": "z__Tweaks avanzados - PRECAUCION",
-    "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
-        "Name": "DisabledComponents",
-        "Value": "1",
-        "Type": "DWord",
-        "OriginalValue": "0"
-      }
-    ],
-    "InvokeScript": [
-      "netsh interface teredo set state disabled"
-    ],
-    "UndoScript": [
-      "netsh interface teredo set state default"
-    ]
-  },
-  "WPFTweaksDisableIPv6": {
-    "Content": "IPv6 - Desactivar",
-    "Description": "Desactiva IPv6 por completo. PRECAUCION: solo si sabes que tu red no lo necesita.",
-    "category": "z__Tweaks avanzados - PRECAUCION",
-    "panel": "1",
-    "registry": [
-      {
-        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
-        "Name": "DisabledComponents",
-        "Value": "255",
-        "Type": "DWord",
-        "OriginalValue": "0"
-      }
-    ],
-    "InvokeScript": [
-      "Disable-NetAdapterBinding -Name * -ComponentID ms_tcpip6"
-    ],
-    "UndoScript": [
-      "Enable-NetAdapterBinding -Name * -ComponentID ms_tcpip6"
     ]
   },
   "WPFTweaksDisableBGapps": {
@@ -1249,7 +1052,7 @@
         "Path": "HKCU:\\Control Panel\\Mouse",
         "Name": "MouseSpeed",
         "Value": "1",
-        "Type": "DWord",
+        "Type": "String",
         "OriginalValue": "0",
         "DefaultState": "true"
       },
@@ -1257,7 +1060,7 @@
         "Path": "HKCU:\\Control Panel\\Mouse",
         "Name": "MouseThreshold1",
         "Value": "6",
-        "Type": "DWord",
+        "Type": "String",
         "OriginalValue": "0",
         "DefaultState": "true"
       },
@@ -1265,7 +1068,7 @@
         "Path": "HKCU:\\Control Panel\\Mouse",
         "Name": "MouseThreshold2",
         "Value": "10",
-        "Type": "DWord",
+        "Type": "String",
         "OriginalValue": "0",
         "DefaultState": "true"
       }
@@ -1321,9 +1124,17 @@
     "Type": "Toggle",
     "registry": [
       {
-        "Path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
         "Name": "ACSettingIndex",
-        "Value": "1",
+        "Value": "<RemoveEntry>",
+        "Type": "DWord",
+        "OriginalValue": "0",
+        "DefaultState": "true"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+        "Name": "DCSettingIndex",
+        "Value": "<RemoveEntry>",
         "Type": "DWord",
         "OriginalValue": "0",
         "DefaultState": "true"
@@ -1357,7 +1168,7 @@
       {
         "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
         "Name": "SettingsPageVisibility",
-        "Value": "show:home",
+        "Value": "<RemoveEntry>",
         "Type": "String",
         "OriginalValue": "hide:home",
         "DefaultState": "true"
@@ -1416,31 +1227,15 @@
   },
   "WPFToggleStartMenuRecommendations": {
     "Content": "Recomendaciones del Menu Inicio",
-    "Description": "Muestra u oculta la seccion de recomendaciones del Menu Inicio. ADVERTENCIA: tambien desactiva Windows Spotlight en la pantalla de bloqueo.",
+    "Description": "Muestra u oculta la seccion de recomendados del Menu Inicio.",
     "category": "Personalizacion",
     "panel": "2",
     "Type": "Toggle",
     "registry": [
       {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start",
-        "Name": "HideRecommendedSection",
-        "Value": "0",
-        "Type": "DWord",
-        "OriginalValue": "1",
-        "DefaultState": "true"
-      },
-      {
-        "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education",
-        "Name": "IsEducationEnvironment",
-        "Value": "0",
-        "Type": "DWord",
-        "OriginalValue": "1",
-        "DefaultState": "true"
-      },
-      {
         "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
         "Name": "HideRecommendedSection",
-        "Value": "0",
+        "Value": "<RemoveEntry>",
         "Type": "DWord",
         "OriginalValue": "1",
         "DefaultState": "true"
@@ -1463,9 +1258,9 @@
       {
         "Path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
         "Name": "Flags",
-        "Value": "506",
-        "Type": "DWord",
-        "OriginalValue": "58",
+        "Value": "510",
+        "Type": "String",
+        "OriginalValue": "506",
         "DefaultState": "true"
       }
     ]
@@ -1787,6 +1582,407 @@
         "Value": "1",
         "Type": "DWord",
         "OriginalValue": "0"
+      }
+    ]
+  },
+  "WPFTweaksDisableRecall": {
+    "Content": "Windows Recall - Desactivar",
+    "Description": "Impide guardar capturas y deja Recall no disponible. Borra las capturas ya guardadas; requiere reiniciar.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "Name": "AllowRecallEnablement",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "Name": "DisableAIDataAnalysis",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "Name": "DisableAIDataAnalysis",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableClickToDo": {
+    "Content": "Click to Do - Desactivar",
+    "Description": "Desactiva el analisis de pantalla de Click to Do.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "Name": "DisableClickToDo",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "Name": "DisableClickToDo",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisablePaintAI": {
+    "Content": "IA de Paint - Desactivar",
+    "Description": "Desactiva Cocreator, relleno generativo y creador de imagenes.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "Name": "DisableCocreator",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "Name": "DisableGenerativeFill",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint",
+        "Name": "DisableImageCreator",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableEdgeAI": {
+    "Content": "IA y barra lateral de Edge - Desactivar",
+    "Description": "Desactiva la barra lateral y el acceso de Copilot al contenido de las paginas.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "HubsSidebarEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "CopilotPageContext",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "CopilotCDPPageContext",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "EdgeEntraCopilotPageContext",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "NewTabPageBingChatEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "GenAILocalFoundationalModelSettings",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableEdgeStartup": {
+    "Content": "Edge en segundo plano - Desactivar",
+    "Description": "Evita que Edge se precargue al iniciar sesion y quede abierto al cerrarlo.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "StartupBoostEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+        "Name": "BackgroundModeEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksAIServiceManual": {
+    "Content": "Servicio de IA (WSAIFabricSvc) - Manual",
+    "Description": "El servicio de IA deja de iniciar solo con Windows.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "service": [
+      {
+        "Name": "WSAIFabricSvc",
+        "StartupType": "Manual",
+        "OriginalType": "Automatic"
+      }
+    ]
+  },
+  "WPFTweaksDisableWidgetsPolicy": {
+    "Content": "Widgets - Desactivar",
+    "Description": "Desactiva los widgets por directiva, sin desinstalar paquetes.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "Name": "AllowNewsAndInterests",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableStoreSuggestions": {
+    "Content": "Sugerencias de Store en la busqueda - Desactivar",
+    "Description": "Quita las apps sugeridas de Microsoft Store en la busqueda.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+        "Name": "IsStoreSuggestionsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableWebSearch": {
+    "Content": "Sugerencias web en la busqueda - Desactivar",
+    "Description": "La busqueda de Inicio deja de mostrar sugerencias web.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+        "Name": "DisableSearchBoxSuggestions",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableTips": {
+    "Content": "Consejos y sugerencias de Windows - Desactivar",
+    "Description": "Quita consejos, pantallas de bienvenida y apps sugeridas.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SubscribedContent-338389Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SoftLandingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SystemPaneSuggestionsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SilentInstalledAppsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+        "Name": "ScoobeSystemSettingEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "Start_IrisRecommendations",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "Start_AccountNotifications",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableLockscreenTips": {
+    "Content": "Consejos en pantalla de bloqueo - Desactivar",
+    "Description": "Quita textos promocionales de la pantalla de bloqueo.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "SubscribedContent-338387Enabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Name": "RotatingLockScreenOverlayEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      }
+    ]
+  },
+  "WPFTweaksDisableEarlyUpdates": {
+    "Content": "Novedades anticipadas - Desactivar",
+    "Description": "Apaga las actualizaciones opcionales anticipadas. Las de seguridad siguen llegando.",
+    "category": "Tweaks esenciales",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+        "Name": "IsContinuousInnovationOptedIn",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksSnapFlyout": {
+    "Content": "Menu de disenos Snap - Desactivar",
+    "Description": "Quita el panel de Snap al pasar por maximizar o arrastrar arriba.",
+    "category": "Personalizacion",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "EnableSnapAssistFlyout",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      },
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "EnableSnapBar",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksAltTabNoTabs": {
+    "Content": "Alt+Tab sin pestanas de Edge",
+    "Description": "Alt+Tab muestra solo ventanas.",
+    "category": "Personalizacion",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "MultiTaskingAltTabFilter",
+        "Value": "3",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksLastActiveClick": {
+    "Content": "Clic en la barra abre la ultima ventana",
+    "Description": "Con varias ventanas, un clic activa la ultima usada.",
+    "category": "Personalizacion",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Name": "LastActiveClick",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksStartAllAppsList": {
+    "Content": "Inicio: todas las apps en lista (25H2+)",
+    "Description": "Muestra las apps como lista en el nuevo menu Inicio.",
+    "category": "Personalizacion",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+        "Name": "AllAppsViewMode",
+        "Value": "2",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
+      }
+    ]
+  },
+  "WPFTweaksDisableStartPhoneLink": {
+    "Content": "Panel del telefono en Inicio - Desactivar",
+    "Description": "Quita el panel lateral de Phone Link del menu Inicio.",
+    "category": "Personalizacion",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Start\\Companions\\Microsoft.YourPhone_8wekyb3d8bbwe",
+        "Name": "IsEnabled",
+        "Value": "0",
+        "Type": "DWord",
+        "OriginalValue": "1"
+      }
+    ]
+  },
+  "WPFTweaksPreventDeviceEncryption": {
+    "Content": "Cifrado automatico del disco - Evitar",
+    "Description": "Evita que Windows cifre el disco solo. No descifra discos ya cifrados. Reduce la proteccion ante robo.",
+    "category": "z__Tweaks avanzados - PRECAUCION",
+    "panel": "1",
+    "registry": [
+      {
+        "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\BitLocker",
+        "Name": "PreventDeviceEncryption",
+        "Value": "1",
+        "Type": "DWord",
+        "OriginalValue": "<RemoveEntry>"
       }
     ]
   }

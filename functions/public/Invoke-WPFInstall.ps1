@@ -53,10 +53,16 @@ function Invoke-WPFInstall {
             }
             if($packagesChoco.Count -gt 0) {
                 Install-WinUtilChoco
-                Install-WinUtilProgramChoco -Action Install -Programs $packagesChoco
+                $chocoExit = Install-WinUtilProgramChoco -Action Install -Programs $packagesChoco
             }
             Hide-WPFInstallAppBusy
             Set-WinUtilProgressbar -Label "Instalacion finalizada" -Percent 100
+            # 1641 y 3010 son exito con reinicio pendiente
+            if ($chocoExit -and $chocoExit -notin @(0, 1641, 3010)) {
+                Write-Host "Chocolatey informo errores (codigo $chocoExit): revisa la salida de arriba." -ForegroundColor Red
+                Write-WinUtilLog -Level "ERROR" -Component "Install" -Message "Chocolatey finished with exit code $chocoExit."
+                Set-WinUtilProgressbar -Label "Instalacion finalizada con errores" -Percent 100
+            }
             Write-Host "==========================================="
             Write-Host "--      Instalaciones finalizadas       ---"
             Write-Host "==========================================="

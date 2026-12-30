@@ -16,6 +16,7 @@ function Invoke-WPFSelectedCheckboxesUpdate ($type, $checkboxName) {
     }
 
     Update-WinUtilSelectionCounters -ListName $listName
+    Update-WinUtilQueuePanel
 }
 
 function Update-WinUtilSelectionCounters {

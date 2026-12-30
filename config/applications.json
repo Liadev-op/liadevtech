@@ -28,7 +28,7 @@
   },
   "ZenBrowser": {
     "category": "Navegadores",
-    "choco": "zen-browser",
+    "choco": "na",
     "content": "Zen Browser",
     "description": "The modern, privacy-focused, performance-driven browser built on Firefox.",
     "link": "https://zen-browser.app/",
@@ -64,7 +64,7 @@
   },
   "teams": {
     "category": "Comunicacion",
-    "choco": "microsoft-teams",
+    "choco": "microsoft-teams-new-bootstrapper",
     "content": "Teams",
     "description": "Microsoft Teams is a collaboration platform that integrates with Office 365 and offers chat, video conferencing, file sharing, and more.",
     "link": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
@@ -88,15 +88,6 @@
     "link": "https://www.7-zip.org/",
     "winget": "7zip.7zip",
     "foss": true
-  },
-  "lightshot": {
-    "category": "Utilidades",
-    "choco": "lightshot",
-    "content": "Lightshot",
-    "description": "Herramienta ligera para capturas de pantalla con editor rapido y compartido instantaneo.",
-    "link": "https://app.prntscr.com/",
-    "winget": "Skillbrains.Lightshot",
-    "foss": false
   },
   "rufus": {
     "category": "Utilidades",
@@ -154,7 +145,7 @@
   },
   "office365": {
     "category": "Oficina y documentos",
-    "choco": "office365proplus",
+    "choco": "office365business",
     "content": "Office 365 completo",
     "description": "Instala el paquete completo de Microsoft Office (Word, Excel, PowerPoint, Outlook, OneNote, Access). Requiere cuenta/licencia Microsoft 365 para activarlo.",
     "link": "https://www.microsoft.com/microsoft-365",
@@ -257,23 +248,14 @@
     "content": "Python3",
     "description": "Python is a versatile programming language used for web development, data analysis, artificial intelligence, and more.",
     "link": "https://www.python.org/",
-    "winget": "Python.Python.3.14",
-    "foss": true
-  },
-  "dotnet6": {
-    "category": "Runtimes y componentes",
-    "choco": "dotnet-6.0-runtime",
-    "content": ".NET Desktop Runtime 6",
-    "description": ".NET Desktop Runtime 6 is a runtime environment required for running applications developed with .NET 6.",
-    "link": "https://dotnet.microsoft.com/download/dotnet/6.0",
-    "winget": "Microsoft.DotNet.DesktopRuntime.6",
+    "winget": "Python.Python.3.15",
     "foss": true
   },
   "dotnet8": {
     "category": "Runtimes y componentes",
     "choco": "dotnet-8.0-runtime",
-    "content": ".NET Desktop Runtime 8",
-    "description": ".NET Desktop Runtime 8 is a runtime environment required for running applications developed with .NET 8.",
+    "content": ".NET Desktop Runtime 8 (sin soporte)",
+    "description": "Sin soporte de Microsoft desde noviembre de 2026. Instalar solo si una aplicacion antigua lo exige.",
     "link": "https://dotnet.microsoft.com/download/dotnet/8.0",
     "winget": "Microsoft.DotNet.DesktopRuntime.8",
     "foss": true
@@ -281,8 +263,8 @@
   "dotnet9": {
     "category": "Runtimes y componentes",
     "choco": "dotnet-9.0-runtime",
-    "content": ".NET Desktop Runtime 9",
-    "description": ".NET Desktop Runtime 9 is a runtime environment required for running applications developed with .NET 9.",
+    "content": ".NET Desktop Runtime 9 (sin soporte)",
+    "description": "Sin soporte de Microsoft desde noviembre de 2026. Instalar solo si una aplicacion antigua lo exige.",
     "link": "https://dotnet.microsoft.com/download/dotnet/9.0",
     "winget": "Microsoft.DotNet.DesktopRuntime.9",
     "foss": true
@@ -298,7 +280,7 @@
   },
   "vc2015_32": {
     "category": "Runtimes y componentes",
-    "choco": "vcredist2015",
+    "choco": "vcredist140",
     "content": "Visual C++ 2015-22 x86",
     "description": "Visual C++ 2015-2022 32-bit redistributable package installs runtime components of Visual C++ libraries required to run 32-bit applications.",
     "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads",
@@ -307,7 +289,7 @@
   },
   "vc2015_64": {
     "category": "Runtimes y componentes",
-    "choco": "vcredist2015",
+    "choco": "vcredist140",
     "content": "Visual C++ 2015-22 x64",
     "description": "Visual C++ 2015-2022 64-bit redistributable package installs runtime components of Visual C++ libraries required to run 64-bit applications.",
     "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads",
@@ -316,7 +298,7 @@
   },
   "vcredistaio": {
     "category": "Runtimes y componentes",
-    "choco": "vcredist-all",
+    "choco": "na",
     "content": "Visual C++ AIO (todos)",
     "description": "Paquete todo-en-uno con todos los Visual C++ Redistributable (2005-2022), x86 y x64.",
     "link": "https://github.com/abbodi1406/vcredist",
@@ -363,9 +345,9 @@
     "category": "Impresion 3D y diseno",
     "choco": "autodesk-fusion360",
     "content": "Autodesk Fusion 360",
-    "description": "CAD/CAM 3D de Autodesk. No esta en winget; se instala via Chocolatey (selecciona Chocolatey como gestor).",
+    "description": "Software de diseno 3D CAD/CAM de Autodesk para modelado y fabricacion.",
     "link": "https://www.autodesk.com/products/fusion-360",
-    "winget": "na",
+    "winget": "Autodesk.Fusion",
     "foss": false
   },
   "blender": {
@@ -480,9 +462,378 @@
     "category": "Inteligencia Artificial",
     "choco": "na",
     "content": "ChatGPT Desktop",
-    "description": "The official ChatGPT desktop app for Windows, distributed through the Microsoft Store.",
-    "link": "https://apps.microsoft.com/detail/9nt1r1c2hh7j",
-    "winget": "msstore:9NT1R1C2HH7J",
+    "description": "Aplicacion de escritorio oficial de ChatGPT.",
+    "link": "https://openai.com/chatgpt/desktop/",
+    "winget": "OpenAI.ChatGPT",
+    "foss": false
+  },
+  "dotnet11": {
+    "category": "Runtimes y componentes",
+    "choco": "dotnet-11.0-runtime",
+    "content": ".NET Desktop Runtime 11",
+    "description": "Entorno de ejecucion de .NET 11 para aplicaciones de escritorio.",
+    "link": "https://dotnet.microsoft.com/download/dotnet/11.0",
+    "winget": "Microsoft.DotNet.DesktopRuntime.11",
+    "foss": true
+  },
+  "sysinternals": {
+    "category": "Soporte y diagnostico",
+    "choco": "sysinternals",
+    "content": "Sysinternals Suite",
+    "description": "Coleccion oficial de Microsoft para diagnostico (Process Explorer, Autoruns, ProcMon y mas).",
+    "link": "https://learn.microsoft.com/sysinternals/",
+    "winget": "Microsoft.Sysinternals.Suite",
+    "foss": false
+  },
+  "powertoys": {
+    "category": "Soporte y diagnostico",
+    "choco": "powertoys",
+    "content": "PowerToys",
+    "description": "Utilidades de Microsoft para productividad: FancyZones, renombrado masivo, selector de color y mas.",
+    "link": "https://learn.microsoft.com/windows/powertoys/",
+    "winget": "Microsoft.PowerToys",
+    "foss": true
+  },
+  "windowsterminal": {
+    "category": "Desarrollo",
+    "choco": "microsoft-windows-terminal",
+    "content": "Windows Terminal",
+    "description": "Terminal moderna con pestanas para PowerShell, CMD y WSL.",
+    "link": "https://github.com/microsoft/terminal",
+    "winget": "Microsoft.WindowsTerminal",
+    "foss": true
+  },
+  "powershell7": {
+    "category": "Desarrollo",
+    "choco": "powershell-core",
+    "content": "PowerShell 7",
+    "description": "Version actual y multiplataforma de PowerShell.",
+    "link": "https://github.com/PowerShell/PowerShell",
+    "winget": "Microsoft.PowerShell",
+    "foss": true
+  },
+  "wireshark": {
+    "category": "Redes y VPN",
+    "choco": "wireshark",
+    "content": "Wireshark",
+    "description": "Analizador de trafico de red para diagnosticar problemas de conectividad.",
+    "link": "https://www.wireshark.org/",
+    "winget": "WiresharkFoundation.Wireshark",
+    "foss": true
+  },
+  "advancedipscanner": {
+    "category": "Redes y VPN",
+    "choco": "advanced-ip-scanner",
+    "content": "Advanced IP Scanner",
+    "description": "Escanea la red local y muestra equipos, IP, MAC y recursos compartidos.",
+    "link": "https://www.advanced-ip-scanner.com/",
+    "winget": "Famatech.AdvancedIPScanner",
+    "foss": false
+  },
+  "mobaxterm": {
+    "category": "Redes y VPN",
+    "choco": "mobaxterm",
+    "content": "MobaXterm",
+    "description": "Terminal con SSH, RDP, VNC, puerto serie y SFTP en una sola ventana.",
+    "link": "https://mobaxterm.mobatek.net/",
+    "winget": "Mobatek.MobaXterm",
+    "foss": false
+  },
+  "rustdesk": {
+    "category": "Soporte y diagnostico",
+    "choco": "rustdesk",
+    "content": "RustDesk",
+    "description": "Escritorio remoto de codigo abierto, con opcion de servidor propio. Solo disponible via Chocolatey.",
+    "link": "https://rustdesk.com/",
+    "winget": "na",
+    "foss": true
+  },
+  "hwinfo": {
+    "category": "Soporte y diagnostico",
+    "choco": "na",
+    "content": "HWiNFO",
+    "description": "Informacion detallada del hardware y lectura de sensores en tiempo real.",
+    "link": "https://www.hwinfo.com/",
+    "winget": "REALiX.HWiNFO",
+    "foss": false
+  },
+  "cpuz": {
+    "category": "Soporte y diagnostico",
+    "choco": "cpu-z",
+    "content": "CPU-Z",
+    "description": "Identifica procesador, placa madre y memoria RAM.",
+    "link": "https://www.cpuid.com/softwares/cpu-z.html",
+    "winget": "CPUID.CPU-Z",
+    "foss": false
+  },
+  "gpuz": {
+    "category": "Soporte y diagnostico",
+    "choco": "gpu-z",
+    "content": "GPU-Z",
+    "description": "Informacion y sensores de la placa de video.",
+    "link": "https://www.techpowerup.com/gpuz/",
+    "winget": "TechPowerUp.GPU-Z",
+    "foss": false
+  },
+  "ddu": {
+    "category": "Soporte y diagnostico",
+    "choco": "ddu",
+    "content": "Display Driver Uninstaller",
+    "description": "Elimina por completo drivers de video NVIDIA, AMD e Intel. Usar preferentemente en modo seguro.",
+    "link": "https://www.wagnardsoft.com/",
+    "winget": "Wagnardsoft.DisplayDriverUninstaller",
+    "foss": false
+  },
+  "sdio": {
+    "category": "Soporte y diagnostico",
+    "choco": "sdio",
+    "content": "Snappy Driver Installer Origin",
+    "description": "Busca e instala drivers faltantes, tambien sin conexion.",
+    "link": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+    "winget": "GlennDelahoy.SnappyDriverInstallerOrigin",
+    "foss": true
+  },
+  "bcuninstaller": {
+    "category": "Soporte y diagnostico",
+    "choco": "bulk-crap-uninstaller",
+    "content": "Bulk Crap Uninstaller",
+    "description": "Desinstala programas en lote y limpia los restos.",
+    "link": "https://www.bcuninstaller.com/",
+    "winget": "Klocman.BulkCrapUninstaller",
+    "foss": true
+  },
+  "everything": {
+    "category": "Utilidades",
+    "choco": "everything",
+    "content": "Everything",
+    "description": "Busqueda instantanea de archivos por nombre.",
+    "link": "https://www.voidtools.com/",
+    "winget": "voidtools.Everything",
+    "foss": false
+  },
+  "ventoy": {
+    "category": "Utilidades",
+    "choco": "ventoy",
+    "content": "Ventoy",
+    "description": "USB booteable multi-ISO: copias las ISO y arrancas cualquiera.",
+    "link": "https://www.ventoy.net/",
+    "winget": "Ventoy.Ventoy",
+    "foss": true
+  },
+  "testdisk": {
+    "category": "Soporte y diagnostico",
+    "choco": "testdisk-photorec",
+    "content": "TestDisk y PhotoRec",
+    "description": "Recupera particiones perdidas y archivos borrados.",
+    "link": "https://www.cgsecurity.org/wiki/TestDisk",
+    "winget": "CGSecurity.TestDisk",
+    "foss": true
+  },
+  "malwarebytes": {
+    "category": "Soporte y diagnostico",
+    "choco": "malwarebytes",
+    "content": "Malwarebytes",
+    "description": "Analisis y limpieza de malware como segunda opinion.",
+    "link": "https://www.malwarebytes.com/",
+    "winget": "Malwarebytes.Malwarebytes",
+    "foss": false
+  },
+  "sharex": {
+    "category": "Utilidades",
+    "choco": "sharex",
+    "content": "ShareX",
+    "description": "Capturas y grabacion de pantalla con editor, OCR y automatizaciones.",
+    "link": "https://getsharex.com/",
+    "winget": "ShareX.ShareX",
+    "foss": true
+  },
+  "rpiimager": {
+    "category": "Utilidades",
+    "choco": "rpi-imager",
+    "content": "Raspberry Pi Imager",
+    "description": "Graba sistemas operativos en tarjetas SD y USB para Raspberry Pi.",
+    "link": "https://www.raspberrypi.com/software/",
+    "winget": "RaspberryPiFoundation.RaspberryPiImager",
+    "foss": true
+  },
+  "dockerdesktop": {
+    "category": "Desarrollo",
+    "choco": "docker-desktop",
+    "content": "Docker Desktop",
+    "description": "Contenedores en Windows con backend WSL 2.",
+    "link": "https://www.docker.com/products/docker-desktop/",
+    "winget": "Docker.DockerDesktop",
+    "foss": false
+  },
+  "wsl": {
+    "category": "Desarrollo",
+    "choco": "wsl2",
+    "content": "WSL",
+    "description": "Subsistema de Windows para Linux.",
+    "link": "https://learn.microsoft.com/windows/wsl/",
+    "winget": "Microsoft.WSL",
+    "foss": true
+  },
+  "githubcli": {
+    "category": "Desarrollo",
+    "choco": "gh",
+    "content": "GitHub CLI",
+    "description": "Maneja repositorios, pull requests e issues desde la terminal.",
+    "link": "https://cli.github.com/",
+    "winget": "GitHub.cli",
+    "foss": true
+  },
+  "githubdesktop": {
+    "category": "Desarrollo",
+    "choco": "github-desktop",
+    "content": "GitHub Desktop",
+    "description": "Cliente grafico de Git para GitHub.",
+    "link": "https://desktop.github.com/",
+    "winget": "GitHub.GitHubDesktop",
+    "foss": true
+  },
+  "bruno": {
+    "category": "Desarrollo",
+    "choco": "bruno",
+    "content": "Bruno",
+    "description": "Cliente de APIs de codigo abierto que guarda las colecciones como archivos.",
+    "link": "https://www.usebruno.com/",
+    "winget": "Bruno.Bruno",
+    "foss": true
+  },
+  "dbeaver": {
+    "category": "Desarrollo",
+    "choco": "dbeaver",
+    "content": "DBeaver",
+    "description": "Cliente universal de bases de datos.",
+    "link": "https://dbeaver.io/",
+    "winget": "DBeaver.DBeaver.Community",
+    "foss": true
+  },
+  "uv": {
+    "category": "Desarrollo",
+    "choco": "uv",
+    "content": "uv",
+    "description": "Gestor rapido de paquetes, entornos y versiones de Python.",
+    "link": "https://docs.astral.sh/uv/",
+    "winget": "astral-sh.uv",
+    "foss": true
+  },
+  "arduinoide": {
+    "category": "Desarrollo",
+    "choco": "arduino",
+    "content": "Arduino IDE",
+    "description": "Entorno para programar placas Arduino y compatibles (ESP32, etc.).",
+    "link": "https://www.arduino.cc/en/software",
+    "winget": "ArduinoSA.IDE.stable",
+    "foss": true
+  },
+  "claudecode": {
+    "category": "Inteligencia Artificial",
+    "choco": "claude-code",
+    "content": "Claude Code",
+    "description": "Agente de programacion de Anthropic para la terminal.",
+    "link": "https://claude.com/claude-code",
+    "winget": "Anthropic.ClaudeCode",
+    "foss": false
+  },
+  "ollama": {
+    "category": "Inteligencia Artificial",
+    "choco": "ollama",
+    "content": "Ollama",
+    "description": "Ejecuta modelos de IA en local.",
+    "link": "https://ollama.com/",
+    "winget": "Ollama.Ollama",
+    "foss": true
+  },
+  "bambustudio": {
+    "category": "Impresion 3D y diseno",
+    "choco": "bambustudio",
+    "content": "Bambu Studio",
+    "description": "Slicer oficial de Bambu Lab.",
+    "link": "https://bambulab.com/en/download/studio",
+    "winget": "Bambulab.Bambustudio",
+    "foss": true
+  },
+  "prusaslicer": {
+    "category": "Impresion 3D y diseno",
+    "choco": "prusaslicer",
+    "content": "PrusaSlicer",
+    "description": "Slicer de codigo abierto de Prusa, compatible con muchas impresoras.",
+    "link": "https://www.prusa3d.com/prusaslicer/",
+    "winget": "Prusa3D.PrusaSlicer",
+    "foss": true
+  },
+  "cura": {
+    "category": "Impresion 3D y diseno",
+    "choco": "cura-new",
+    "content": "UltiMaker Cura",
+    "description": "Slicer popular con perfiles para una gran variedad de impresoras.",
+    "link": "https://ultimaker.com/software/ultimaker-cura/",
+    "winget": "Ultimaker.Cura",
+    "foss": true
+  },
+  "crealityprint": {
+    "category": "Impresion 3D y diseno",
+    "choco": "creality-print",
+    "content": "Creality Print",
+    "description": "Slicer oficial para impresoras Creality.",
+    "link": "https://www.creality.com/",
+    "winget": "Creality.CrealityPrint",
+    "foss": true
+  },
+  "freecad": {
+    "category": "Impresion 3D y diseno",
+    "choco": "freecad",
+    "content": "FreeCAD",
+    "description": "CAD parametrico 3D de codigo abierto.",
+    "link": "https://www.freecad.org/",
+    "winget": "FreeCAD.FreeCAD",
+    "foss": true
+  },
+  "openscad": {
+    "category": "Impresion 3D y diseno",
+    "choco": "openscad",
+    "content": "OpenSCAD",
+    "description": "Modelado 3D por codigo, ideal para piezas parametricas.",
+    "link": "https://openscad.org/",
+    "winget": "OpenSCAD.OpenSCAD",
+    "foss": true
+  },
+  "meshlab": {
+    "category": "Impresion 3D y diseno",
+    "choco": "na",
+    "content": "MeshLab",
+    "description": "Edicion y reparacion de mallas STL.",
+    "link": "https://www.meshlab.net/",
+    "winget": "CNRISTI.MeshLab",
+    "foss": true
+  },
+  "kicad": {
+    "category": "Impresion 3D y diseno",
+    "choco": "kicad",
+    "content": "KiCad",
+    "description": "Diseno de esquematicos y placas electronicas (PCB).",
+    "link": "https://www.kicad.org/",
+    "winget": "KiCad.KiCad",
+    "foss": true
+  },
+  "pdf24": {
+    "category": "Oficina y documentos",
+    "choco": "pdf24",
+    "content": "PDF24 Creator",
+    "description": "Une, divide, comprime y convierte PDF sin conexion.",
+    "link": "https://www.pdf24.org/",
+    "winget": "geeksoftwareGmbH.PDF24Creator",
+    "foss": false
+  },
+  "whatsapp": {
+    "category": "Comunicacion",
+    "choco": "na",
+    "content": "WhatsApp",
+    "description": "Cliente oficial de WhatsApp desde Microsoft Store.",
+    "link": "https://apps.microsoft.com/detail/9nksqgp7f2nh",
+    "winget": "msstore:9NKSQGP7F2NH",
     "foss": false
   }
 }

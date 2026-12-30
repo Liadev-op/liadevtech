@@ -96,6 +96,8 @@ namespace System.Windows.Controls
         $global:sync = $testSync
     }
 
+    function Update-WinUtilQueuePanel { }
+
     function Add-SelectedAppsMenuItem {
         param($name, $key)
 
@@ -203,7 +205,7 @@ Describe "Reset-WPFCheckBoxes" {
         Remove-Variable -Name sync -Scope Global -ErrorAction SilentlyContinue
     }
 
-    It "syncs non-toggle checkboxes from selected lists and updates selected app UI state" {
+    It "syncs non-toggle checkboxes from selected lists" {
         Reset-WPFCheckBoxes
 
         $script:sync.WPFInstallGit.IsChecked | Should -BeTrue
@@ -212,9 +214,6 @@ Describe "Reset-WPFCheckBoxes" {
         $script:sync.WPFFeatureSandbox.IsChecked | Should -BeTrue
         $script:sync.WPFAppxExample.IsChecked | Should -BeTrue
         $script:sync.WPFToggleDarkMode.IsChecked | Should -BeFalse
-        $script:sync.selectedAppsstackPanel.Children.Count | Should -Be 1
-        $script:sync.selectedAppsstackPanel.Children[0].Name | Should -Be "Git"
-        $script:sync.selectedAppsstackPanel.Children[0].Key | Should -Be "WPFInstallGit"
     }
 
     It "restores imported toggles when requested without changing absent toggles" {

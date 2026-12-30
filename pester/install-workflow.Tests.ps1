@@ -23,6 +23,9 @@ BeforeAll {
     }
     function Hide-WPFInstallAppBusy { }
     function Install-WinUtilWinget { }
+    function Set-WinUtilProgressbar {
+        param($Label, $Percent)
+    }
     function Install-WinUtilChoco { }
     function Install-WinUtilProgramWinget {
         param($Action, $Programs)
@@ -213,7 +216,7 @@ Describe "Invoke-WPFInstall runspace body" {
             @($PackageList).Count -eq 1 -and $Preference -eq "Winget"
         }
         Should -Invoke -CommandName Show-WPFInstallAppBusy -Times 1 -Exactly -ParameterFilter {
-            $text -eq "Installing apps..."
+            $text -eq "Instalando aplicaciones..."
         }
         Should -Invoke -CommandName Install-WinUtilWinget -Times 1 -Exactly
         Should -Invoke -CommandName Install-WinUtilProgramWinget -Times 1 -Exactly -ParameterFilter {
@@ -228,6 +231,18 @@ Describe "Invoke-WPFInstall runspace body" {
             $ScriptBlock.ToString() -like '*Set-WinUtilTaskbaritem -state "None" -overlay "checkmark"*'
         }
         $script:sync.ProcessRunning | Should -BeFalse
+    }
+
+    It "reports a Chocolatey exit code that is not a success" {
+        Mock Install-WinUtilProgramChoco { 1 }
+
+        Invoke-WPFInstall
+
+        & $script:capturedInstallScriptBlock -PackagesToInstall @($script:package) -ManagerPreference "Winget"
+
+        Should -Invoke -CommandName Write-WinUtilLog -Times 1 -Exactly -ParameterFilter {
+            $Level -eq "ERROR" -and $Message -eq "Chocolatey finished with exit code 1."
+        }
     }
 
     It "hides the busy overlay, sets taskbar error state, and clears ProcessRunning on failure" {

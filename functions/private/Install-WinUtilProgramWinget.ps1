@@ -37,7 +37,7 @@ Function Install-WinUtilProgramWinget {
         if ($Action -eq 'Install') {
             $arguments = @("install", "--id", $program, "--accept-package-agreements", "--accept-source-agreements", "--source", $source, "--silent")
         } else {
-            $arguments = @("uninstall", "--id", $program, "--source", $source, "--silent")
+            $arguments = @("uninstall", "--id", $program, "--source", $source, "--silent", "--accept-source-agreements")
         }
 
         Write-WinUtilLog -Component "Package" -Message "$Action winget package: $program (source: $source)"

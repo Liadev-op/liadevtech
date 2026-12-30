@@ -56,21 +56,374 @@
     "ButtonWidth": "300",
     "function": "Invoke-WPFFeatureInstall"
   },
-  "WPFFixesNetwork": {
-    "Content": "Restablecer red",
-    "category": "2__Reparaciones",
+  "WPFRepairUpdateReset": {
+    "Content": "Reiniciar componentes de Windows Update",
+    "Description": "Detiene los servicios y renombra las caches, sin borrarlas.",
+    "category": "2a__Reparar: Windows Update",
     "panel": "1",
     "Type": "Button",
     "ButtonWidth": "300",
-    "function": "Invoke-WPFFixesNetwork"
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update",
+    "InvokeScript": [
+      "$s='bits','wuauserv','cryptsvc'; $t=Get-Date -Format yyyyMMddHHmmss; try { Stop-Service $s -Force; foreach($p in \"$env:SystemRoot\\SoftwareDistribution\\DataStore\",\"$env:SystemRoot\\SoftwareDistribution\\Download\",\"$env:SystemRoot\\System32\\catroot2\"){ if(Test-Path $p){ Rename-Item $p \"$(Split-Path $p -Leaf).bak_$t\" } } } finally { Start-Service $s }"
+    ],
+    "confirm": "Se detendran los servicios de Windows Update y se renombraran sus caches. Continuar?",
+    "reboot": true
   },
-  "WPFPanelDISM": {
-    "Content": "Reparar archivos del sistema (SFC + DISM)",
-    "category": "2__Reparaciones",
+  "WPFRepairUpdateLog": {
+    "Content": "Generar registro de Windows Update",
+    "Description": "Crea un WindowsUpdate.log legible.",
+    "category": "2a__Reparar: Windows Update",
     "panel": "1",
     "Type": "Button",
     "ButtonWidth": "300",
-    "function": "Invoke-WPFSystemRepair"
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/powershell/module/windowsupdate/get-windowsupdatelog",
+    "InvokeScript": [
+      "Get-WindowsUpdateLog -LogPath \"$dir\\WindowsUpdate.log\"",
+      "Start-Process explorer.exe $dir"
+    ]
+  },
+  "WPFRepairSystemFiles": {
+    "Content": "Reparar archivos del sistema (DISM + SFC)",
+    "Description": "Repara la imagen de Windows y despues los archivos protegidos. Puede tardar bastante.",
+    "category": "2b__Reparar: imagen y disco",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/using-system-file-checker-in-windows",
+    "InvokeScript": [
+      "DISM.exe /Online /Cleanup-Image /RestoreHealth",
+      "$global:LASTEXITCODE = (Start-Process sfc.exe -ArgumentList '/scannow' -NoNewWindow -Wait -PassThru).ExitCode"
+    ]
+  },
+  "WPFRepairImageScan": {
+    "Content": "Comprobar imagen de Windows",
+    "Description": "Busca corrupcion sin reparar nada.",
+    "category": "2b__Reparar: imagen y disco",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image",
+    "InvokeScript": [
+      "DISM.exe /Online /Cleanup-Image /ScanHealth"
+    ]
+  },
+  "WPFRepairComponentStore": {
+    "Content": "Analizar almacen de componentes",
+    "Description": "Informa el tamano real de WinSxS.",
+    "category": "2b__Reparar: imagen y disco",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/determine-the-actual-size-of-the-winsxs-folder",
+    "InvokeScript": [
+      "DISM.exe /Online /Cleanup-Image /AnalyzeComponentStore"
+    ]
+  },
+  "WPFRepairDiskScan": {
+    "Content": "Analizar disco del sistema",
+    "Description": "Revision en linea, sin reiniciar.",
+    "category": "2b__Reparar: imagen y disco",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
+    "InvokeScript": [
+      "chkdsk.exe $env:SystemDrive /scan"
+    ]
+  },
+  "WPFRepairDiskHealth": {
+    "Content": "Salud de los discos",
+    "Description": "Estado, desgaste, temperatura y errores.",
+    "category": "2b__Reparar: imagen y disco",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/powershell/module/storage/get-storagereliabilitycounter",
+    "InvokeScript": [
+      "Get-PhysicalDisk | ForEach-Object { $_ | Select-Object FriendlyName,HealthStatus; $_ | Get-StorageReliabilityCounter | Select-Object Wear,Temperature,ReadErrorsTotal,WriteErrorsTotal } | Format-List"
+    ]
+  },
+  "WPFRepairNetworkReset": {
+    "Content": "Restablecer red (Winsock + TCP/IP)",
+    "Description": "Restablece la pila de red. Puede borrar IP y DNS fijos.",
+    "category": "2c__Reparar: red",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://support.microsoft.com/kb/299357",
+    "InvokeScript": [
+      "ipconfig.exe /all | Out-File \"$dir\\red_antes_$(Get-Date -Format yyyyMMddHHmmss).txt\"",
+      "netsh.exe winsock reset",
+      "netsh.exe int ip reset \"$dir\\ip-reset.log\"",
+      "ipconfig.exe /flushdns"
+    ],
+    "confirm": "Se restablecera la red: se pueden perder IP o DNS fijos y cortarse sesiones remotas. Se guarda la configuracion actual en la carpeta de reportes. Continuar?",
+    "reboot": true
+  },
+  "WPFRepairRenewIp": {
+    "Content": "Renovar IP y limpiar DNS",
+    "Description": "Corta la conexion unos segundos.",
+    "category": "2c__Reparar: red",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://support.microsoft.com/help/17220",
+    "InvokeScript": [
+      "ipconfig.exe /release",
+      "ipconfig.exe /renew",
+      "ipconfig.exe /flushdns"
+    ],
+    "confirm": "La conexion se cortara unos segundos (ojo si estas en sesion remota). Continuar?"
+  },
+  "WPFRepairProxy": {
+    "Content": "Restablecer proxy WinHTTP",
+    "Description": "Deja acceso directo y guarda el valor anterior.",
+    "category": "2c__Reparar: red",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-winhttp",
+    "InvokeScript": [
+      "netsh.exe winhttp show proxy | Tee-Object \"$dir\\proxy_antes.txt\"",
+      "netsh.exe winhttp reset proxy"
+    ],
+    "confirm": "Se quitara el proxy de WinHTTP. Continuar?"
+  },
+  "WPFRepairPrintQueue": {
+    "Content": "Vaciar cola de impresion",
+    "Description": "Mueve los trabajos trabados a una carpeta de respaldo.",
+    "category": "2d__Reparar: impresion, audio y apps",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://support.microsoft.com/en-us/windows/fix-printer-connection-and-printing-problems-in-windows-fb830bff-7702-6349-33cd-9443fe987f73",
+    "InvokeScript": [
+      "$b=\"$dir\\spool_$(Get-Date -Format yyyyMMddHHmmss)\"; New-Item $b -ItemType Directory | Out-Null; try { Stop-Service Spooler -Force; Get-ChildItem \"$env:SystemRoot\\System32\\spool\\PRINTERS\" -File | Move-Item -Destination $b } finally { Start-Service Spooler }"
+    ],
+    "confirm": "Se cancelaran los trabajos de impresion pendientes. Continuar?"
+  },
+  "WPFRepairAudio": {
+    "Content": "Reiniciar audio",
+    "Description": "Reinicia los servicios de sonido.",
+    "category": "2d__Reparar: impresion, audio y apps",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://support.microsoft.com/en-gb/windows/fix-audio-stops-working-after-a-windows-update-in-windows-b0dadfe1-051e-4e3f-a971-486ab4f7e6d6",
+    "InvokeScript": [
+      "Restart-Service AudioEndpointBuilder -Force",
+      "Start-Service Audiosrv"
+    ]
+  },
+  "WPFRepairSearch": {
+    "Content": "Reiniciar busqueda de Windows",
+    "Description": "Reinicia el servicio y abre las opciones de indexacion.",
+    "category": "2d__Reparar: impresion, audio y apps",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues",
+    "InvokeScript": [
+      "Restart-Service WSearch -Force",
+      "control.exe /name Microsoft.IndexingOptions"
+    ]
+  },
+  "WPFRepairStore": {
+    "Content": "Restablecer cache de Microsoft Store",
+    "Description": "Ejecuta wsreset.",
+    "category": "2d__Reparar: impresion, audio y apps",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://support.microsoft.com/en-us/accounts-billing/microsoft-store-doesn-t-open",
+    "InvokeScript": [
+      "Start-Process wsreset.exe -Wait"
+    ]
+  },
+  "WPFRepairWinget": {
+    "Content": "Reparar WinGet",
+    "Description": "Reinstala el cliente desde PSGallery. Necesita Internet.",
+    "category": "2d__Reparar: impresion, audio y apps",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows/package-manager/winget/troubleshooting",
+    "InvokeScript": [
+      "Install-PackageProvider -Name NuGet -Force | Out-Null",
+      "Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery",
+      "Repair-WinGetPackageManager -Force -Latest"
+    ],
+    "confirm": "Se descargara el modulo Microsoft.WinGet.Client de PowerShell Gallery y se reparara WinGet. Continuar?"
+  },
+  "WPFRepairWmiCheck": {
+    "Content": "Verificar repositorio WMI",
+    "Description": "Solo comprueba la consistencia.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/winmgmt",
+    "InvokeScript": [
+      "winmgmt.exe /verifyrepository"
+    ]
+  },
+  "WPFRepairWmiSalvage": {
+    "Content": "Recuperar repositorio WMI",
+    "Description": "Hace una copia y despues lo recupera.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/winmgmt",
+    "InvokeScript": [
+      "winmgmt.exe /backup \"$dir\\wmi_$(Get-Date -Format yyyyMMddHHmmss).rec\"",
+      "winmgmt.exe /salvagerepository"
+    ],
+    "confirm": "Se hara una copia del repositorio WMI y se intentara recuperarlo. Continuar?"
+  },
+  "WPFRepairTimeSync": {
+    "Content": "Sincronizar hora",
+    "Description": "Fuerza la sincronizacion sin cambiar el servidor.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings",
+    "InvokeScript": [
+      "Start-Service w32time",
+      "w32tm.exe /resync /rediscover"
+    ]
+  },
+  "WPFRepairGpUpdate": {
+    "Content": "Actualizar directivas de grupo",
+    "Description": "Reaplica las GPO.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpupdate",
+    "InvokeScript": [
+      "'n' | gpupdate.exe /force"
+    ]
+  },
+  "WPFRepairRestorePoint": {
+    "Content": "Crear punto de restauracion",
+    "Description": "Maximo uno cada 24 horas. Requiere Proteccion del sistema activada.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/checkpoint-computer",
+    "InvokeScript": [
+      "Checkpoint-Computer -Description 'LiadevTech' -RestorePointType MODIFY_SETTINGS"
+    ]
+  },
+  "WPFRepairWinRE": {
+    "Content": "Activar entorno de recuperacion (WinRE)",
+    "Description": "Muestra el estado de WinRE y lo habilita.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options",
+    "InvokeScript": [
+      "reagentc.exe /enable",
+      "reagentc.exe /info"
+    ],
+    "confirm": "Se habilitara WinRE si esta desactivado. Continuar?"
+  },
+  "WPFRepairBootRecovery": {
+    "Content": "Reiniciar en modo recuperacion",
+    "Description": "Reinicia en 60 segundos dentro de WinRE.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options",
+    "InvokeScript": [
+      "reagentc.exe /boottore",
+      "shutdown.exe /r /t 60"
+    ],
+    "confirm": "El equipo se reiniciara en 60 segundos en modo recuperacion. Guarda tu trabajo. Continuar?"
+  },
+  "WPFRepairDefenderOffline": {
+    "Content": "Analisis sin conexion de Defender",
+    "Description": "Reinicia de inmediato y analiza antes de arrancar Windows.",
+    "category": "2e__Reparar: sistema y recuperacion",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/powershell/module/defender/start-mpwdoscan",
+    "InvokeScript": [
+      "Start-MpWDOScan"
+    ],
+    "confirm": "El equipo se reiniciara DE INMEDIATO. Guarda todo antes. Continuar?"
+  },
+  "WPFRepairBattery": {
+    "Content": "Informe de bateria",
+    "Description": "Genera el informe HTML de powercfg.",
+    "category": "2f__Diagnostico",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options",
+    "InvokeScript": [
+      "powercfg.exe /batteryreport /output \"$dir\\bateria.html\"",
+      "if (Test-Path \"$dir\\bateria.html\") { Start-Process \"$dir\\bateria.html\" }"
+    ]
+  },
+  "WPFRepairEventReport": {
+    "Content": "Errores y pantallas azules (7 dias)",
+    "Description": "Exporta los errores del sistema y muestra los minidumps.",
+    "category": "2f__Diagnostico",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent",
+    "InvokeScript": [
+      "Get-WinEvent -FilterHashtable @{LogName='System';Level=1,2;StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Select-Object TimeCreated,ProviderName,Id,Message | Export-Csv \"$dir\\errores.csv\" -NoTypeInformation -Encoding UTF8",
+      "Get-ChildItem \"$env:SystemRoot\\Minidump\" -ErrorAction SilentlyContinue",
+      "Start-Process explorer.exe $dir"
+    ]
+  },
+  "WPFRepairMemory": {
+    "Content": "Diagnostico de memoria",
+    "Description": "Abre la herramienta de Windows; ofrece reiniciar.",
+    "category": "2f__Diagnostico",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFRepair",
+    "link": "https://learn.microsoft.com/en-us/training/modules/troubleshoot-physical-failures-windows-clients/",
+    "InvokeScript": [
+      "Start-Process mdsched.exe"
+    ]
   },
   "WPFPanelComputer": {
     "Content": "Administracion de equipos",

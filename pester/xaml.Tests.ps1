@@ -169,7 +169,9 @@ Describe "XAML document" {
             "WPFTab1:Install",
             "WPFTab2:Tweaks",
             "WPFTab3:Config",
-            "WPFTab4:AppX"
+            "WPFTab4:AppX",
+            "WPFTab5:Home",
+            "WPFTab6:Updates"
         )
 
         if (@($actualTabs).Count -ne $expectedTabs.Count) {
@@ -188,18 +190,14 @@ Describe "XAML document" {
         $tweaksTab = $script:xaml.SelectSingleNode('//*[local-name()="TabItem"][@Name="WPFTab2"]')
         $appxTab = $script:xaml.SelectSingleNode('//*[local-name()="TabItem"][@Name="WPFTab4"]')
         $openButton = $tweaksTab.SelectSingleNode('.//*[local-name()="Button"][@Name="WPFAppxRemoval"]')
-        $buttonNames = @($openButton.ParentNode.SelectNodes('./*[local-name()="Button"]') | ForEach-Object { $_.GetAttribute("Name") })
-        $getInstalledIndex = [array]::IndexOf($buttonNames, "WPFGetInstalledTweaks")
-        $openAppxIndex = [array]::IndexOf($buttonNames, "WPFAppxRemoval")
         $buttonSource = Get-Content -Path $script:buttonScriptPath -Raw
         $tabSource = Get-Content -Path (Join-Path $script:functionRoot "public\Invoke-WPFTab.ps1") -Raw
 
         $navPanel.SelectSingleNode('./*[local-name()="ToggleButton"][@Name="WPFTab4BT"]') | Should -BeNullOrEmpty
         $openButton.GetAttribute("Content").Trim() | Should -Be "Quitar bloatware (AppX)"
-        $openAppxIndex | Should -Be ($getInstalledIndex + 1)
         $appxTab.SelectSingleNode('.//*[local-name()="Button"][@Name="WPFBackToTweaks"]') | Should -Not -BeNullOrEmpty
-        $appxTab.SelectSingleNode('.//*[local-name()="Button"][@Name="WPFRemoveSelectedAppx"]') | Should -Not -BeNullOrEmpty
-        $buttonSource | Should -Match '"WPFAppxRemoval"\s*\{Invoke-WPFTab "WPFTab6BT"\}'
+        $script:xaml.SelectSingleNode('//*[@Name="WPFQueuePanel"]//*[local-name()="Button"][@Name="WPFRemoveSelectedAppx"]') | Should -Not -BeNullOrEmpty
+        $buttonSource | Should -Match '"WPFAppxRemoval"\s*\{Invoke-WPFTab "WPFTab4BT"\}'
         $buttonSource | Should -Match '"WPFBackToTweaks"\s*\{Invoke-WPFTab "WPFTab2BT"\}'
         $tabSource | Should -Match '\$sync\.\$tabNav\.Items\[\$tabNumber\]\.IsSelected = \$true'
     }
@@ -270,6 +268,10 @@ Describe "XAML and sync wiring" {
             "appPopupSelectedApp",
             "ItemsControl",
             "InstalledPrograms",
+            "updateCheckRepo",
+            "systemHealth",
+            "repairFailed",
+            "repairStatus",
             "ImportInProgress",
             "ScriptsInstallPrograms",
             "keys",

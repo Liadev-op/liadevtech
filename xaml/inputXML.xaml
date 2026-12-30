@@ -84,8 +84,8 @@
     <Style x:Key="AppEntryBorderStyle" TargetType="Border">
         <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
         <Setter Property="BorderThickness" Value="{DynamicResource AppEntryBorderThickness}"/>
-        <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="Padding" Value="8,5"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="10,8"/>
         <Setter Property="Width" Value="{DynamicResource AppEntryWidth}"/>
         <Setter Property="VerticalAlignment" Value="Top"/>
         <Setter Property="Margin" Value="{DynamicResource AppEntryMargin}"/>
@@ -109,7 +109,7 @@
     </Style>
     <Style x:Key="AppEntryNameStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource AppEntryFontSize}"/>
-        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource MainForegroundColor}"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="{DynamicResource AppEntryMargin}"/>
@@ -323,11 +323,11 @@
         </Style>
         <Style x:Key="NavTabTextStyle" TargetType="TextBlock">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{DynamicResource MainForegroundColor}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SidebarForegroundColor}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
-                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                    <Setter Property="Foreground" Value="{DynamicResource MainForegroundColor}"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -341,23 +341,18 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
-                        <Border Name="BackgroundBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="Transparent"
-                                BorderThickness="0"
-                                CornerRadius="17">
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Margin="16,4,16,4"/>
+                        <Border Name="BackgroundBorder" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <Grid>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0"/>
+                                <Border Name="Underline" Height="2" CornerRadius="1" Margin="12,0,12,2" VerticalAlignment="Bottom" Background="{DynamicResource ToggleButtonOnColor}" Visibility="Hidden"/>
+                            </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource ButtonBackgroundMouseoverColor}"/>
+                                <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource SidebarHoverColor}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource ToggleButtonOnColor}"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -794,16 +789,11 @@
         <Style x:Key="BorderStyle" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource MainBackgroundColor}"/>
             <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="14"/>
             <Setter Property="Padding" Value="5"/>
             <Setter Property="Margin" Value="5"/>
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect ShadowDepth="5" BlurRadius="5" Opacity="{DynamicResource BorderOpacity}" Color="{DynamicResource CBorderColor}"/>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            </Style>
 
         <Style TargetType="TextBox">
             <Setter Property="Background" Value="{DynamicResource MainBackgroundColor}"/>
@@ -913,51 +903,62 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
         <!-- Offline banner -->
-        <Border Name="WPFOfflineBanner" Grid.Row="0" Background="#8B0000" Visibility="Collapsed" Padding="6,4">
+        <Border Name="WPFOfflineBanner" Grid.Row="0" Grid.ColumnSpan="3" Background="#8B0000" Visibility="Collapsed" Padding="6,4">
             <TextBlock Text="&#x26A0; Modo sin conexion - No hay Internet" Foreground="White" FontWeight="Bold"
                 HorizontalAlignment="Center" FontSize="13" Background="Transparent"/>
         </Border>
-        <Grid Grid.Row="1" Background="{DynamicResource MainBackgroundColor}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/> <!-- Navigation buttons -->
-                <ColumnDefinition Width="*"/> <!-- Search bar and buttons -->
-            </Grid.ColumnDefinitions>
-
-            <!-- Navigation Buttons Panel -->
-            <StackPanel Name="NavDockPanel" Orientation="Horizontal" Grid.Column="0" Margin="10,8,10,8">
-                <StackPanel Name="NavLogoPanel" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Background="Transparent" SnapsToDevicePixels="True" Margin="8,0,10,0">
+        <!-- Menu superior -->
+        <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource MainBackgroundColor}">
+            <StackPanel Name="NavDockPanel" Orientation="Horizontal" Margin="16,8,8,4" Background="Transparent">
+                <StackPanel Orientation="Horizontal" Margin="0,0,18,0">
+                    <StackPanel Name="NavLogoPanel" Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent" SnapsToDevicePixels="True" Margin="0,0,10,0"/>
+                    <TextBlock VerticalAlignment="Center" FontFamily="{DynamicResource HeaderFontFamily}" FontSize="17" Background="Transparent">
+                        <Run Text="Liadev" FontWeight="Bold" Foreground="{DynamicResource MainForegroundColor}"/><Run Text=" Tech" FontWeight="Light" Foreground="{DynamicResource MainForegroundColor}"/>
+                    </TextBlock>
                 </StackPanel>
-                <TextBlock VerticalAlignment="Center" Margin="0,0,24,0" FontFamily="{DynamicResource HeaderFontFamily}" FontSize="18" Background="Transparent">
-                    <Run Text="Liadev" FontWeight="Bold" Foreground="{DynamicResource LabelboxForegroundColor}"/><Run Text=" Tech" FontWeight="Light" Foreground="{DynamicResource MainForegroundColor}"/>
-                </TextBlock>
-                <ToggleButton Margin="0,0,6,0" Height="{DynamicResource TabButtonHeight}" MinWidth="{DynamicResource TabButtonWidth}"
-                    Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}"
-                    Name="WPFTab1BT">
-                    <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" Style="{StaticResource NavTabTextStyle}" Margin="0,1,7,0"/>
-                        <TextBlock Text="Instalar" Style="{StaticResource NavTabTextStyle}"/>
-                    </StackPanel>
-                </ToggleButton>
-                <ToggleButton Margin="0,0,6,0" Height="{DynamicResource TabButtonHeight}" MinWidth="{DynamicResource TabButtonWidth}"
-                    Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}"
-                    Name="WPFTab2BT">
-                    <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <TextBlock Text="&#xE90F;" FontFamily="Segoe MDL2 Assets" Style="{StaticResource NavTabTextStyle}" Margin="0,1,7,0"/>
-                        <TextBlock Text="Tweaks" Style="{StaticResource NavTabTextStyle}"/>
-                    </StackPanel>
-                </ToggleButton>
-                <ToggleButton Margin="0,0,6,0" Height="{DynamicResource TabButtonHeight}" MinWidth="{DynamicResource TabButtonWidth}"
-                    Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}"
-                    Name="WPFTab3BT">
-                    <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" Style="{StaticResource NavTabTextStyle}" Margin="0,1,7,0"/>
-                        <TextBlock Text="Configuracion" Style="{StaticResource NavTabTextStyle}"/>
-                    </StackPanel>
-                </ToggleButton>
+                    <ToggleButton Name="WPFTab5BT" Height="38" Margin="0,0,2,0"
+                        Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock Text="Inicio" Style="{StaticResource NavTabTextStyle}"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Name="WPFTab1BT" Height="38" Margin="0,0,2,0"
+                        Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock Text="Programas" Style="{StaticResource NavTabTextStyle}"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Name="WPFTab2BT" Height="38" Margin="0,0,2,0"
+                        Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock Text="Ajustes" Style="{StaticResource NavTabTextStyle}"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Name="WPFTab3BT" Height="38" Margin="0,0,2,0"
+                        Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock Text="Reparar" Style="{StaticResource NavTabTextStyle}"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton Name="WPFTab6BT" Height="38" Margin="0,0,2,0"
+                        Background="Transparent" FontWeight="SemiBold" FontSize="{DynamicResource TabButtonFontSize}">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <TextBlock Text="Updates" Style="{StaticResource NavTabTextStyle}"/>
+                        </StackPanel>
+                    </ToggleButton>
             </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource MainBackgroundColor}" Margin="0,8,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
             <!-- Search Bar and Action Buttons -->
             <Grid Name="GridBesideNavDockPanel" Grid.Column="1" Background="{DynamicResource MainBackgroundColor}" ShowGridLines="False" Height="Auto">
@@ -973,16 +974,16 @@
                             Height="{DynamicResource SearchBarHeight}"
                             FontSize="{DynamicResource SearchBarTextBoxFontSize}"
                             VerticalAlignment="Center" HorizontalAlignment="Left"
-                            BorderThickness="1"
+                            BorderThickness="0"
                             Name="SearchBar"
-                            Foreground="{DynamicResource MainForegroundColor}" Background="{DynamicResource MainBackgroundColor}"
-                            Padding="3,3,30,0"
+                            Foreground="{DynamicResource MainForegroundColor}" Background="{DynamicResource ButtonBackgroundColor}"
+                            Padding="8,3,30,0"
                             ToolTip="Ctrl+F para buscar en la lista. Esc para limpiar el filtro">
                         </TextBox>
                         <TextBlock
                             VerticalAlignment="Center" HorizontalAlignment="Right"
                             FontFamily="Segoe MDL2 Assets"
-                            Foreground="{DynamicResource ButtonBackgroundSelectedColor}"
+                            Foreground="{DynamicResource SidebarForegroundColor}"
                             FontSize="{DynamicResource IconFontSize}"
                             Margin="0,0,8,0" Width="Auto" Height="Auto">&#xE721;
                         </TextBlock>
@@ -1160,19 +1161,9 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Franja de acento de marca (Liadev Tech) -->
-            <Border Grid.Column="0" Grid.ColumnSpan="2" Height="3" VerticalAlignment="Bottom">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="#1E5EDB" Offset="0"/>
-                        <GradientStop Color="#4D9FFF" Offset="0.5"/>
-                        <GradientStop Color="#1E5EDB" Offset="1"/>
-                    </LinearGradientBrush>
-                </Border.Background>
-            </Border>
         </Grid>
 
-        <TabControl Name="WPFTabNav" Background="Transparent" Width="Auto" Height="Auto" BorderBrush="Transparent" BorderThickness="0" Grid.Row="2" Grid.Column="0" Padding="-1">
+        <TabControl Name="WPFTabNav" Background="Transparent" Width="Auto" Height="Auto" BorderBrush="Transparent" BorderThickness="0" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Padding="-1">
             <TabItem Header="Install" Visibility="Collapsed" Name="WPFTab1">
                 <Grid Background="Transparent" Margin="{DynamicResource TabContentMargin}">
                     <Grid.RowDefinitions>
@@ -1182,11 +1173,8 @@
 
                     <!-- Barra de acciones (Liadev Tech) -->
                     <Border Grid.Row="0" Background="{DynamicResource MainBackgroundColor}"
-                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                            CornerRadius="10" Padding="10,8" Margin="5,5,5,8">
+                            CornerRadius="10" Padding="0" Margin="5,4,5,4">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Name="WPFInstall" Content="Instalar seleccionadas" Width="Auto" MinWidth="170" Margin="0,0,8,0"
-                                    ToolTip="Instala o actualiza las aplicaciones seleccionadas"/>
                             <Button Name="WPFUninstall" Content="Desinstalar seleccionadas" Width="Auto" MinWidth="170" Margin="0,0,8,0"
                                     ToolTip="Desinstala las aplicaciones seleccionadas"/>
                             <Button Name="WPFInstallUpgrade" Content="Actualizar todas" Width="Auto" MinWidth="150" Margin="0,0,8,0"
@@ -1202,64 +1190,33 @@
             </TabItem>
             <TabItem Header="Tweaks" Visibility="Collapsed" Name="WPFTab2">
                 <Grid Margin="{DynamicResource TabContentMargin}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="250"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-                    <!-- Rail lateral de Tweaks (Liadev Tech) -->
-                    <Border Grid.Column="0" Background="{DynamicResource MainBackgroundColor}"
-                            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                            CornerRadius="10" Padding="12" Margin="5,5,8,5" VerticalAlignment="Stretch">
-                        <DockPanel LastChildFill="True">
-                            <StackPanel DockPanel.Dock="Top">
-                                <TextBlock Text="Perfiles" Background="Transparent" FontWeight="SemiBold"
-                                           FontSize="{DynamicResource HeaderFontSize}"
-                                           Foreground="{DynamicResource LabelboxForegroundColor}" Margin="2,0,0,8"/>
-                                <Button Name="WPFLiadevPreset" Content="Perfil Liadev" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        BorderBrush="{DynamicResource ToggleButtonOnColor}" FontWeight="SemiBold"
-                                        ToolTip="El perfil recomendado de Liadev Tech: Estandar + visor de fotos clasico, sin inicio rapido, sin GameDVR ni anuncios"/>
-                                <Button Name="WPFstandard" Content="Estandar" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        ToolTip="Seleccion equilibrada para la mayoria de los usuarios"/>
-                                <Button Name="WPFminimal" Content="Minimo" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        ToolTip="Cambios minimos y seguros"/>
-                                <Button Name="WPFAdvanced" Content="Avanzado" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,12"
-                                        ToolTip="Tweaks profundos para usuarios avanzados"/>
-
-                                <TextBlock Text="Seleccion" Background="Transparent" FontWeight="SemiBold"
-                                           FontSize="{DynamicResource HeaderFontSize}"
-                                           Foreground="{DynamicResource LabelboxForegroundColor}" Margin="2,0,0,8"/>
-                                <Button Name="WPFClearTweaksSelection" Content="Limpiar seleccion" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"/>
-                                <Button Name="WPFGetInstalledTweaks" Content="Ver tweaks aplicados" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"/>
-                                <Button Name="WPFAppxRemoval" Content="Quitar bloatware (AppX)" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,12"/>
-
-                                <TextBlock Text="Mantenimiento" Background="Transparent" FontWeight="SemiBold"
-                                           FontSize="{DynamicResource HeaderFontSize}"
-                                           Foreground="{DynamicResource LabelboxForegroundColor}" Margin="2,0,0,8"/>
-                                <Button Name="WPFFlushDNS" Content="Limpiar cache DNS" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        ToolTip="Vacia la cache de resolucion DNS (ipconfig /flushdns)"/>
-                                <Button Name="WPFRestartExplorer" Content="Reiniciar Explorador" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        ToolTip="Reinicia el proceso explorer.exe (barra de tareas y escritorio)"/>
-                                <Button Name="WPFEmptyRecycleBin" Content="Vaciar papelera" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        ToolTip="Vacia la papelera de reciclaje de todas las unidades"/>
-                            </StackPanel>
-
-                            <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
-                                <TextBlock Background="Transparent" TextWrapping="Wrap" FontSize="11" Margin="2,0,2,10"
-                                           Foreground="{DynamicResource MainForegroundColor}" Opacity="0.75">
-                                    Pasa el mouse sobre cada opcion para ver su descripcion. Si tienes dudas, usa solo los perfiles recomendados.
-                                </TextBlock>
-                                <Button Name="WPFTweaksbutton" Content="Aplicar tweaks" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                                        Background="{DynamicResource ToggleButtonOnColor}" Foreground="#FFFFFF" FontWeight="SemiBold"/>
-                                <Button Name="WPFUndoall" Content="Deshacer seleccionados" Width="Auto" HorizontalAlignment="Stretch"/>
-                            </StackPanel>
-
-                            <Grid Background="Transparent"/>
-                        </DockPanel>
+                    <Border Grid.Row="0" Background="{DynamicResource CardBackgroundColor}" CornerRadius="10" Padding="12,10,6,4" Margin="5,0,5,8">
+                        <StackPanel>
+                            <WrapPanel>
+                            <TextBlock Text="Perfiles" Width="100" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,0,6" Background="Transparent" Foreground="{DynamicResource MainForegroundColor}"/>
+                            <Button Name="WPFLiadevPreset" Content="Perfil Liadev" Width="Auto" Margin="0,0,6,6" FontWeight="SemiBold" BorderBrush="{DynamicResource ToggleButtonOnColor}" ToolTip="El perfil recomendado de Liadev Tech"/>
+                            <Button Name="WPFstandard" Content="Estandar" Width="Auto" Margin="0,0,6,6" ToolTip="Seleccion equilibrada para la mayoria"/>
+                            <Button Name="WPFminimal" Content="Minimo" Width="Auto" Margin="0,0,6,6" ToolTip="Cambios minimos y seguros"/>
+                            <Button Name="WPFAdvanced" Content="Avanzado" Width="Auto" Margin="0,0,6,6" ToolTip="Tweaks profundos para usuarios avanzados"/>
+                            <Button Name="WPFGetInstalledTweaks" Content="Ver aplicados" Width="Auto" Margin="0,0,6,6" ToolTip="Marca los tweaks que ya estan aplicados"/>
+                                <Button Name="WPFClearTweaksSelection" Content="Limpiar seleccion" Width="Auto" Margin="0,0,6,6" ToolTip="Desmarca los tweaks seleccionados"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                            <TextBlock Text="Acciones" Width="100" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,0,6" Background="Transparent" Foreground="{DynamicResource MainForegroundColor}"/>
+                            <Button Name="WPFAppxRemoval" Content="Quitar bloatware (AppX)" Width="Auto" Margin="0,0,6,6" ToolTip="Quitar apps preinstaladas (AppX)"/>
+                            <Button Name="WPFFlushDNS" Content="Limpiar DNS" Width="Auto" Margin="0,0,6,6" ToolTip="ipconfig /flushdns"/>
+                            <Button Name="WPFRestartExplorer" Content="Reiniciar Explorador" Width="Auto" Margin="0,0,6,6" ToolTip="Reinicia explorer.exe"/>
+                            <Button Name="WPFEmptyRecycleBin" Content="Vaciar papelera" Width="Auto" Margin="0,0,6,6" ToolTip="Vacia la papelera de todas las unidades"/>
+                            </WrapPanel>
+                        </StackPanel>
                     </Border>
 
-                    <!-- Contenido de tweaks -->
-                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <Grid Name="tweakspanel" Background="Transparent">
                         </Grid>
                     </ScrollViewer>
@@ -1267,91 +1224,7 @@
             </TabItem>
             <TabItem Header="Config" Visibility="Collapsed" Name="WPFTab3">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="{DynamicResource TabContentMargin}">
-                    <Grid Background="Transparent">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Grid Name="featurespanel" Grid.Column="0" Background="Transparent">
-                        </Grid>
-
-                        <!-- Actualizaciones de Windows -->
-                        <StackPanel Grid.Column="1" Margin="5">
-                            <Border Background="{DynamicResource GroupBorderBackgroundColor}" CornerRadius="8" Margin="2,10,12,6" HorizontalAlignment="Stretch">
-                                <TextBlock Text="Actualizaciones de Windows" Background="Transparent" FontWeight="SemiBold"
-                                           FontSize="{DynamicResource HeaderFontSize}" Foreground="#FFFFFF" Padding="10,3,10,4"/>
-                            </Border>
-
-                            <!-- Perfil por defecto -->
-                            <Border Background="{DynamicResource MainBackgroundColor}"
-                                    BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
-                                    CornerRadius="10" Margin="2,6,12,6" Padding="0">
-                                <StackPanel>
-                                    <Border Background="{DynamicResource ButtonBackgroundColor}" CornerRadius="10,10,0,0" Padding="10,6">
-                                        <TextBlock Text="Por defecto" Background="Transparent" FontWeight="Bold" FontSize="14"
-                                                   Foreground="{DynamicResource MainForegroundColor}" HorizontalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Margin="14,8" TextWrapping="Wrap"
-                                             Foreground="{DynamicResource MainForegroundColor}">
-                                        Restaura la configuracion de Windows Update de fabrica y elimina cualquier politica previa.
-                                    </TextBlock>
-                                    <Button Name="WPFUpdatesdefault"
-                                            FontSize="{DynamicResource ConfigTabButtonFontSize}"
-                                            Content="Aplicar perfil por defecto"
-                                            Margin="14,2,14,12" Width="Auto"
-                                            Padding="10,4"/>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- Perfil seguridad -->
-                            <Border Background="{DynamicResource MainBackgroundColor}"
-                                    BorderBrush="{DynamicResource ToggleButtonOnColor}" BorderThickness="2"
-                                    CornerRadius="10" Margin="2,6,12,6" Padding="0">
-                                <StackPanel>
-                                    <Border Background="{DynamicResource ToggleButtonOnColor}" CornerRadius="8,8,0,0" Padding="10,6">
-                                        <TextBlock Text="Seguridad (recomendado)" Background="Transparent" FontWeight="Bold" FontSize="14"
-                                                   Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Margin="14,8" TextWrapping="Wrap"
-                                             Foreground="{DynamicResource MainForegroundColor}">
-                                        Nuevas funciones demoradas 365 dias, parches de seguridad a los 4 dias y sin drivers por Windows Update.
-                                        <LineBreak/><Run FontStyle="Italic" FontSize="11">Nota: requiere Windows Pro (usa directivas de grupo).</Run>
-                                    </TextBlock>
-                                    <Button Name="WPFUpdatessecurity"
-                                            FontSize="{DynamicResource ConfigTabButtonFontSize}"
-                                            Content="Aplicar perfil de seguridad"
-                                            Margin="14,2,14,12" Width="Auto"
-                                            Padding="10,4"/>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- Desactivar todo -->
-                            <Border Background="{DynamicResource MainBackgroundColor}"
-                                    BorderBrush="#D9534F" BorderThickness="1"
-                                    CornerRadius="10" Margin="2,6,12,6" Padding="0">
-                                <StackPanel>
-                                    <Border Background="#D9534F" CornerRadius="10,10,0,0" Padding="10,6">
-                                        <TextBlock Text="Desactivar todo (no recomendado)" Background="Transparent" FontWeight="Bold" FontSize="14"
-                                                   Foreground="#FFFFFF" HorizontalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Margin="14,8" TextWrapping="Wrap"
-                                             Foreground="{DynamicResource MainForegroundColor}">
-                                        Desactiva TODAS las actualizaciones de Windows. Solo para equipos aislados o de prueba.
-                                        <LineBreak/><Run FontStyle="Italic" FontSize="11" Foreground="#D9534F">Advertencia: el sistema queda vulnerable sin parches de seguridad.</Run>
-                                    </TextBlock>
-                                    <Button Name="WPFUpdatesdisable"
-                                            FontSize="{DynamicResource ConfigTabButtonFontSize}"
-                                            Content="Desactivar actualizaciones"
-                                            Foreground="#D9534F"
-                                            Margin="14,2,14,12" Width="Auto"
-                                            Padding="10,4"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Grid Name="updatespanel" Background="Transparent">
-                            </Grid>
-                        </StackPanel>
+                    <Grid Name="featurespanel" Background="Transparent">
                     </Grid>
                 </ScrollViewer>
             </TabItem>
@@ -1394,19 +1267,129 @@
                         </Grid>
                     </ScrollViewer>
 
-                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" HorizontalAlignment="Stretch" Padding="10">
+                    <Border Grid.Row="1" Background="{DynamicResource MainBackgroundColor}" CornerRadius="14" HorizontalAlignment="Stretch" Padding="10">
                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Button Name="WPFBackToTweaks" Content="Volver a Tweaks" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
-                            <Button Name="WPFRemoveSelectedAppx" Content="Quitar seleccionadas" Margin="5" Width="{DynamicResource ButtonWidth}" Height="{DynamicResource ButtonHeight}"/>
                         </WrapPanel>
                     </Border>
                 </Grid>
             </TabItem>
+            <TabItem Header="Home" Visibility="Collapsed" Name="WPFTab5">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="{DynamicResource TabContentMargin}">
+                    <StackPanel Margin="5,0,5,5">
+                        <DockPanel Margin="0,0,0,12" LastChildFill="True">
+                            <Button Name="WPFHomeRefresh" DockPanel.Dock="Right" Content="Volver a revisar" Width="Auto"/>
+                            <TextBlock Text="Estado del equipo" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" Background="Transparent" Foreground="{DynamicResource MainForegroundColor}"/>
+                        </DockPanel>
+                        <TextBlock Name="HomeSummary" Text="Revisando el equipo..." Margin="0,0,0,10" Background="Transparent" Foreground="{DynamicResource MainForegroundColor}"/>
+                        <WrapPanel Name="HomeCardsPanel"/>
+                        <StackPanel Name="HomeFindingsPanel" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Updates" Visibility="Collapsed" Name="WPFTab6">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="{DynamicResource TabContentMargin}">
+                        <StackPanel Margin="5" MaxWidth="640" HorizontalAlignment="Left">
+                            <Border Background="Transparent" CornerRadius="8" Margin="2,10,12,6" HorizontalAlignment="Stretch">
+                                <TextBlock Text="Actualizaciones de Windows" Background="Transparent" FontWeight="SemiBold"
+                                           FontSize="{DynamicResource HeaderFontSize}" Foreground="{DynamicResource MainForegroundColor}" Padding="0,3,10,4"/>
+                            </Border>
+
+                            <!-- Perfil por defecto -->
+                            <Border Background="{DynamicResource CardBackgroundColor}"
+                                    BorderThickness="0"
+                                    CornerRadius="14" Margin="2,6,12,6" Padding="0">
+                                <StackPanel>
+                                    <Border Background="{DynamicResource ButtonBackgroundColor}" CornerRadius="14,14,0,0" Padding="10,6">
+                                        <TextBlock Text="Por defecto" Background="Transparent" FontWeight="Bold" FontSize="14"
+                                                   Foreground="{DynamicResource MainForegroundColor}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Margin="14,8" TextWrapping="Wrap" Background="Transparent"
+                                             Foreground="{DynamicResource MainForegroundColor}">
+                                        Restaura la configuracion de Windows Update de fabrica y elimina cualquier politica previa.
+                                    </TextBlock>
+                                    <Button Name="WPFUpdatesdefault"
+                                            FontSize="{DynamicResource ConfigTabButtonFontSize}"
+                                            Content="Aplicar perfil por defecto"
+                                            Margin="14,2,14,12" Width="Auto"
+                                            Padding="10,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Perfil seguridad -->
+                            <Border Background="{DynamicResource CardBackgroundColor}"
+                                    BorderThickness="0"
+                                    CornerRadius="14" Margin="2,6,12,6" Padding="0">
+                                <StackPanel>
+                                    <Border Background="{DynamicResource ToggleButtonOnColor}" CornerRadius="14,14,0,0" Padding="10,6">
+                                        <TextBlock Text="Seguridad (recomendado)" Background="Transparent" FontWeight="Bold" FontSize="14"
+                                                   Foreground="#FFFFFF" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Margin="14,8" TextWrapping="Wrap" Background="Transparent"
+                                             Foreground="{DynamicResource MainForegroundColor}">
+                                        Nuevas funciones demoradas 365 dias, parches de seguridad a los 4 dias y sin drivers por Windows Update.
+                                        <LineBreak/><Run FontStyle="Italic" FontSize="11">Nota: requiere Windows Pro (usa directivas de grupo).</Run>
+                                    </TextBlock>
+                                    <Button Name="WPFUpdatessecurity"
+                                            FontSize="{DynamicResource ConfigTabButtonFontSize}"
+                                            Content="Aplicar perfil de seguridad"
+                                            Margin="14,2,14,12" Width="Auto"
+                                            Padding="10,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Desactivar todo -->
+                            <Border Background="{DynamicResource CardBackgroundColor}"
+                                    BorderThickness="0"
+                                    CornerRadius="14" Margin="2,6,12,6" Padding="0">
+                                <StackPanel>
+                                    <Border Background="#D9534F" CornerRadius="14,14,0,0" Padding="10,6">
+                                        <TextBlock Text="Desactivar todo (no recomendado)" Background="Transparent" FontWeight="Bold" FontSize="14"
+                                                   Foreground="#FFFFFF" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Margin="14,8" TextWrapping="Wrap" Background="Transparent"
+                                             Foreground="{DynamicResource MainForegroundColor}">
+                                        Desactiva TODAS las actualizaciones de Windows. Solo para equipos aislados o de prueba.
+                                        <LineBreak/><Run FontStyle="Italic" FontSize="11" Foreground="#D9534F">Advertencia: el sistema queda vulnerable sin parches de seguridad.</Run>
+                                    </TextBlock>
+                                    <Button Name="WPFUpdatesdisable"
+                                            FontSize="{DynamicResource ConfigTabButtonFontSize}"
+                                            Content="Desactivar actualizaciones"
+                                            Foreground="#D9534F"
+                                            Margin="14,2,14,12" Width="Auto"
+                                            Padding="10,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid Name="updatespanel" Background="Transparent">
+                            </Grid>
+                        </StackPanel>
+                </ScrollViewer>
+            </TabItem>
         </TabControl>
 
+        <!-- Cola de cambios -->
+        <Border Name="WPFQueuePanel" Grid.Row="2" Grid.Column="2" Width="240" Visibility="Collapsed"
+                Background="{DynamicResource CardBackgroundColor}" CornerRadius="14" Margin="4,0,8,8" Padding="14">
+            <DockPanel LastChildFill="True">
+                <TextBlock Name="QueueTitle" DockPanel.Dock="Top" Text="Cola de cambios" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" Background="Transparent" Foreground="{DynamicResource MainForegroundColor}"/>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                    <Button Name="WPFInstall" Content="Instalar seleccionadas" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6" Visibility="Collapsed" Background="{DynamicResource ToggleButtonOnColor}" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+                    <Button Name="WPFTweaksbutton" Content="Aplicar tweaks" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6" Visibility="Collapsed" Background="{DynamicResource ToggleButtonOnColor}" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+                    <Button Name="WPFUndoall" Content="Deshacer tweaks" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6" Visibility="Collapsed"/>
+                    <Button Name="WPFQueueFeatures" Content="Activar caracteristicas" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6" Visibility="Collapsed" Background="{DynamicResource ToggleButtonOnColor}" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+                    <Button Name="WPFRemoveSelectedAppx" Content="Quitar seleccionadas" Width="Auto" HorizontalAlignment="Stretch" Margin="0,0,0,6" Visibility="Collapsed" Background="{DynamicResource ToggleButtonOnColor}" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+                    <Button Name="WPFClearQueue" Content="Vaciar cola" Width="Auto" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Name="QueueItemsPanel"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
         <!-- Barra de estado (Liadev Tech) -->
-        <Border Grid.Row="3" Background="{DynamicResource MainBackgroundColor}"
-                BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,1,0,0" Padding="12,5">
+        <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Background="{DynamicResource MainBackgroundColor}"
+                Padding="16,5">
             <DockPanel LastChildFill="True">
                 <ProgressBar Name="StatusBarProgress" DockPanel.Dock="Right" Width="180" Height="12"
                              Minimum="0" Maximum="100" Value="0" Visibility="Collapsed"

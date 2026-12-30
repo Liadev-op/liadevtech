@@ -48,4 +48,5 @@ function Invoke-WPFPresets {
     }
 
     Reset-WPFCheckBoxes -doToggles $false -checkboxfilterpattern $checkboxfilterpattern
+    Update-WinUtilQueuePanel
 }

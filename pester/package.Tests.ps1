@@ -44,7 +44,7 @@ Describe "Get-WinUtilSelectedPackages" {
         (@($result["Winget"]) -join "|") | Should -Be "VideoLAN.VLC|Mozilla.Firefox"
     }
 
-    It "skips blank, na, and missing package IDs" {
+    It "skips blank and na IDs and falls back to choco when winget is missing" {
         $packages = @(
             [pscustomobject]@{ winget = ""; choco = "" }
             [pscustomobject]@{ winget = "na"; choco = "na" }
@@ -55,7 +55,7 @@ Describe "Get-WinUtilSelectedPackages" {
         $result = Get-WinUtilSelectedPackages -PackageList $packages -Preference "Winget"
 
         @($result["Winget"]).Count | Should -Be 0
-        @($result["Choco"]).Count | Should -Be 0
+        @($result["Choco"]) | Should -Be @("only-choco")
     }
 
     It "deduplicates package IDs" {
@@ -132,7 +132,7 @@ Describe "Install-WinUtilProgramWinget" {
 
         Should -Invoke -CommandName Start-Process -Times 1 -Exactly -ParameterFilter {
             $FilePath -eq "winget" -and
-                (@($ArgumentList) -join "|") -eq "uninstall|--id|9NBLGGH4NNS1|--source|msstore|--silent"
+                (@($ArgumentList) -join "|") -eq "uninstall|--id|9NBLGGH4NNS1|--source|msstore|--silent|--accept-source-agreements"
         }
     }
 
